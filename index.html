@@ -46,10 +46,11 @@ main{max-width:1100px;margin:auto;padding:10px 16px 120px}
 section{margin-top:38px}
 h2{font-family:Georgia,serif;color:var(--gold);font-size:clamp(1.5rem,4vw,2.1rem);margin:0 0 4px}
 .sub{color:var(--muted);margin:0 0 16px;max-width:720px}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
-.step{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
-.step .n{display:inline-flex;width:30px;height:30px;border-radius:50%;background:var(--gold);color:#1c1408;font-weight:800;align-items:center;justify-content:center;margin-bottom:8px}
-.step h3{margin:0 0 4px}.step p{margin:0;color:var(--muted);font-size:.95rem}
+.steps{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:760px){.steps{grid-template-columns:repeat(4,1fr)}}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px}
+.step .n{display:inline-flex;width:24px;height:24px;border-radius:50%;background:var(--gold);color:#1c1408;font-weight:800;font-size:.85rem;align-items:center;justify-content:center;margin-bottom:6px}
+.step h3{margin:0 0 3px;font-size:.96rem;line-height:1.25}.step p{margin:0;color:var(--muted);font-size:.86rem;line-height:1.4}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
 .card:hover{transform:translateY(-3px);border-color:var(--gold2);box-shadow:0 14px 30px rgba(0,0,0,.35)}
@@ -158,17 +159,6 @@ section{scroll-margin-top:112px}
 </div></div>
 
 <main>
-<section id="order">
-<h2>How ordering works</h2>
-<p class="sub">No card payment and no account needed. You send your order on WhatsApp or by SMS, Aileen confirms it, and you pay cash or Interac e-Transfer.</p>
-<div class="steps">
-<div class="step"><span class="n">1</span><h3>Pick your kakanin</h3><p>Choose sizes and quantities from the menu, combos, or Ready Today.</p></div>
-<div class="step"><span class="n">2</span><h3>Send on WhatsApp or SMS</h3><p>Your order, pickup date and time are filled in for you — choose WhatsApp or SMS and just tap send.</p></div>
-<div class="step"><span class="n">3</span><h3>Aileen confirms</h3><p>Your order is confirmed only when Aileen replies. She'll confirm pickup details and e-Transfer info if you pay by Interac.</p></div>
-<div class="step"><span class="n">4</span><h3>Pick up &amp; enjoy</h3><p><a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=11809+41+Street+NW+Edmonton+AB+T5W+2L9" target="_blank" rel="noopener" aria-label="Open pickup address in Google Maps">📍 Pickup only — 11809 41 Street NW, Edmonton, AB T5W 2L9</a> (Beverly, near Yang Ming). Pay cash or Interac e-Transfer.</p></div>
-</div>
-</section>
-
 <section id="ready">
 <h2>Ready Today</h2>
 <p class="sub">Extra items Aileen has ready for same-day pickup. This changes day to day — when it's empty, pre-order for tomorrow instead.</p>
@@ -189,6 +179,17 @@ section{scroll-margin-top:112px}
 <div class="grid" id="comboList"></div>
 </section>
 
+
+<section id="order">
+<h2>How ordering works</h2>
+<p class="sub">No card, no account — send on WhatsApp or SMS, pay cash or Interac.</p>
+<div class="steps">
+<div class="step"><span class="n">1</span><h3>Pick your kakanin</h3><p>Choose sizes &amp; quantities.</p></div>
+<div class="step"><span class="n">2</span><h3>Send on WhatsApp or SMS</h3><p>Order is filled in — just tap send.</p></div>
+<div class="step"><span class="n">3</span><h3>Aileen confirms</h3><p>Her reply confirms order + payment.</p></div>
+<div class="step"><span class="n">4</span><h3>Pick up &amp; enjoy</h3><p><a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=11809+41+Street+NW+Edmonton+AB+T5W+2L9" target="_blank" rel="noopener" aria-label="Open pickup address in Google Maps">📍 11809 41 Street NW, Edmonton</a> · Cash / Interac.</p></div>
+</div>
+</section>
 
 <section>
 <h2>Questions?</h2>
