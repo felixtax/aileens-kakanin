@@ -4,138 +4,164 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Admin Editor — Aileen's Kakanin</title>
+<title>Admin — Aileen's Kakanin</title>
 <style>
-:root{--bg:#14100b;--panel:#211a12;--panel2:#2a2116;--gold:#e8b64c;--gold2:#c98f2b;--cream:#fff6e5;--muted:#d8c7a8;--line:#453723;--bad:#ff8a7a}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--cream);line-height:1.5}
-main{max-width:860px;margin:auto;padding:20px 16px 90px}
-h1{font-family:Georgia,serif;color:var(--gold);margin:0 0 4px}
-h2{font-family:Georgia,serif;color:var(--gold);margin:26px 0 8px}
-.sub{color:var(--muted)}
-.note{background:#2b2010;border:1px solid var(--gold2);border-radius:12px;padding:14px;margin:16px 0}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin:14px 0;animation:fadeUp .35s ease both}
+:root{--gold:#c98f2b;--gold-d:#a8741c;--cream:#fff8f0;--ink:#2b2118;--muted:#7a6a5c;--card:#fff;--line:#f0e2d4;--green:#1e7d4f;--bad:#c0392b;--anim:280ms;--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--cream);color:var(--ink);line-height:1.45}
+img{display:block;max-width:100%}
+button{font:inherit;cursor:pointer}
+button:active{transform:scale(.97)}
+header{position:sticky;top:0;z-index:50;background:rgba(255,248,240,.97);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.bar{max-width:1000px;margin:auto;display:flex;align-items:center;gap:12px;padding:10px 16px}
+.bar img{width:46px;height:46px;border-radius:50%;object-fit:cover}
+.bar h1{font-size:1.2rem;line-height:1.15}
+.bar .sub{color:var(--muted);font-size:.85rem;font-weight:600}
+.bar a{margin-left:auto;font-weight:800;color:var(--gold-d);text-decoration:none;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;white-space:nowrap;transition:transform .15s ease}
+.bar a:active{transform:scale(.96)}
+main{max-width:1000px;margin:auto;padding:14px 16px 110px}
+.publish{background:#fff;border:1.5px solid #ecd9ae;border-radius:18px;padding:16px;box-shadow:0 2px 10px rgba(90,55,20,.06);animation:fadeUp .35s ease both}
+.publish h2{font-size:1.05rem;margin-bottom:6px}
+.publish ol{margin:0 0 12px 20px;color:var(--muted);font-weight:600;font-size:.93rem}
+.publish li{margin:3px 0}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--gold);color:#fff;border:0;border-radius:12px;padding:13px 18px;font-weight:800;font-size:1rem;min-height:50px;text-decoration:none;transition:transform .15s ease,background .2s ease}
+.btn:hover{background:var(--gold-d)}
+.btn.ghost{background:#fff;color:var(--gold-d);border:1.5px solid var(--line)}
+.btn.green{background:var(--green)}
+.btn.danger{background:#fff;color:var(--bad);border:1.5px solid #f0c9c2}
+.btn .dot{display:none;width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px rgba(0,0,0,.15)}
+.btn.dirty .dot{display:inline-block}
+.searchBox{display:flex;align-items:center;gap:8px;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:0 16px;margin-top:16px;transition:border-color .2s ease,box-shadow .2s ease}
+.searchBox:focus-within{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,143,43,.2)}
+.searchBox input{flex:1;border:0;background:transparent;font:inherit;font-size:1.05rem;padding:14px 0;outline:none;min-width:0}
+nav.chips{display:flex;gap:8px;overflow-x:auto;padding:14px 2px 8px;scrollbar-width:none}
+nav.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:10px 18px;font-weight:800;font-size:.95rem;color:var(--ink);transition:all .2s ease;min-height:44px}
+.chip.on{background:var(--gold);border-color:var(--gold);color:#fff}
+.hint{color:var(--muted);font-weight:600;font-size:.92rem;margin:4px 2px 12px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;align-items:stretch}
+@media(min-width:760px){.grid{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;text-align:left;padding:0;width:100%;transition:transform .18s ease-out,box-shadow .18s ease;animation:fadeUp .35s ease both;height:100%}
+.card:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(90,55,20,.12)}
+.card:active{transform:scale(.985)}
+.card img{aspect-ratio:1/1;object-fit:cover;width:100%;background:#f7ead9}
+.card .noimg{aspect-ratio:1/1;background:#f7ead9;display:flex;align-items:center;justify-content:center;font-size:2.4rem}
+.card .body{padding:12px;display:flex;flex-direction:column;gap:6px;flex:1;width:100%}
+.card h3{font-size:.98rem;line-height:1.25}
+.card .price{font-weight:800;color:var(--gold-d)}
+.card .cat{color:var(--muted);font-size:.8rem;font-weight:700}
+.badge{position:absolute;top:10px;left:10px;z-index:2;border-radius:999px;padding:5px 11px;font-size:.78rem;font-weight:800;color:#fff;background:var(--green);box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.badge.hiddenB{background:#8a7a68}
+.badge.out{background:var(--bad)}
+.addCard{border:2px dashed #e3cfa5;background:#fffdf7;align-items:center;justify-content:center;min-height:200px;gap:8px;color:var(--gold-d);font-weight:800;font-size:1.05rem;padding:20px;text-align:center}
+.addCard .plus{font-size:2.4rem;line-height:1}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);font-weight:700;padding:36px 16px;background:#fff;border:1px solid var(--line);border-radius:16px}
+.orders{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;animation:fadeUp .35s ease both}
+.orders h2{font-size:1.3rem;margin-bottom:8px}
+.orders p{color:var(--muted);font-weight:600;margin-bottom:12px}
+.orders .big{width:100%;font-size:1.1rem;padding:16px;margin-top:10px}
+.orders .note{background:var(--cream);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:16px;color:var(--muted);font-weight:600}
 @keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-label{font-size:.92rem;color:var(--muted);font-weight:700;display:block;margin:14px 0 6px}
-input[type=text],input[type=number],textarea,select{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#171209;color:var(--cream);font-size:1rem;font-family:inherit;transition:border-color .2s ease,box-shadow .2s ease}
-input:focus,textarea:focus,select:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(232,182,76,.25)}
-input.err,textarea.err{border-color:var(--bad);box-shadow:0 0 0 3px rgba(255,138,122,.25)}
-textarea{min-height:84px;resize:vertical}
-.check{display:flex;align-items:center;gap:10px;margin:16px 0;font-weight:700;color:var(--cream);cursor:pointer}
-.check input{width:22px;height:22px;accent-color:var(--gold)}
-.tabs{display:flex;gap:8px;margin:18px 0 4px}
-.tabs button{flex:1;padding:13px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--muted);font-weight:800;font-size:1rem;cursor:pointer;transition:all .25s ease}
-.tabs button.on{background:var(--gold);color:#1c1408;border-color:var(--gold)}
-.tabs button:active{transform:scale(.97)}
-.variant{display:grid;grid-template-columns:1fr 130px auto;gap:8px;align-items:end;margin:10px 0;animation:fadeUp .3s ease both}
-.variant label{margin:0 0 4px;font-size:.82rem}
-@media(max-width:560px){.variant{grid-template-columns:1fr 110px}.variant .rm{grid-column:1/-1}}
-.pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:12px 0}
-.pic{background:var(--panel2);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:transform .25s ease,border-color .25s ease;animation:fadeUp .3s ease both}
-.pic:hover{transform:translateY(-2px);border-color:var(--gold2)}
-.pic img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block}
-.pic .tag{padding:8px 10px 0;font-weight:800;color:var(--gold);font-size:.88rem}
-.pic .btns{display:flex;flex-direction:column;gap:6px;padding:8px}
-.pic button,.smallbtn{padding:9px 10px;border-radius:9px;border:1px solid var(--line);background:var(--panel);color:var(--cream);font-weight:700;cursor:pointer;transition:transform .15s ease,background .2s ease;font-size:.92rem}
-.pic button:hover,.smallbtn:hover{background:#3a2d1b}.pic button:active,.smallbtn:active{transform:scale(.95)}
-.pic button:disabled{opacity:.4;cursor:not-allowed}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--gold);color:#1c1408;border:0;border-radius:12px;padding:13px 18px;font-weight:800;font-size:1rem;cursor:pointer;min-height:48px;transition:transform .18s ease,background .2s ease;text-decoration:none}
-.btn:hover{background:#f2c66a;transform:translateY(-1px)}.btn:active{transform:scale(.97)}
-.btn.ghost{background:transparent;color:var(--gold);border:1px solid var(--gold2)}
-.btn.danger{background:transparent;color:var(--bad);border:1px solid var(--bad)}
-.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
-.error{color:var(--bad);font-weight:700;min-height:1.4em;margin:10px 0 0}
-.toast{position:fixed;left:50%;transform:translate(-50%,16px);opacity:0;pointer-events:none;bottom:24px;background:var(--gold);color:#1c1408;font-weight:800;padding:10px 16px;border-radius:999px;transition:opacity .3s ease,transform .3s ease;z-index:10;max-width:92vw;text-align:center}
+/* Edit sheet, like Yummy admin / product detail */
+.sheetWrap{position:fixed;inset:0;z-index:110;background:rgba(30,18,10,.55);display:flex;align-items:flex-end;justify-content:center;opacity:0;visibility:hidden;pointer-events:none;transition:opacity var(--anim) ease-out,visibility 0s linear var(--anim)}
+.sheetWrap.open{opacity:1;visibility:visible;pointer-events:auto;transition:opacity var(--anim) ease-out,visibility 0s}
+.sheet{background:#fff;width:100%;max-width:620px;max-height:94dvh;overflow-y:auto;border-radius:24px 24px 0 0;padding:18px 18px 26px;transform:translateY(72px);opacity:.65;transition:transform var(--anim) var(--ease),opacity var(--anim) ease-out;will-change:transform}
+.sheetWrap.open .sheet{transform:translateY(0);opacity:1}
+@media(min-width:640px){.sheetWrap{align-items:center;padding:20px}.sheet{border-radius:24px;transform:translateY(24px) scale(.985)}.sheetWrap.open .sheet{transform:none}}
+.sheetHead{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.sheetHead h2{font-size:1.25rem;flex:1;min-width:0}
+.closeBtn{width:44px;height:44px;flex:0 0 auto;border-radius:50%;border:0;background:var(--cream);font-size:1.4rem;font-weight:800;transition:transform .15s ease}
+.mainPic{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:18px;background:#f7ead9}
+.noMain{width:100%;aspect-ratio:1/1;border-radius:18px;background:#f7ead9;display:flex;align-items:center;justify-content:center;font-size:3rem}
+.thumbs{display:flex;gap:10px;overflow-x:auto;padding:12px 2px 4px;scrollbar-width:none}
+.thumbs::-webkit-scrollbar{display:none}
+.thumb{flex:0 0 76px;width:76px;height:76px;border-radius:14px;overflow:hidden;border:3px solid transparent;padding:0;position:relative;background:#f7ead9;transition:border-color .2s ease,transform .15s ease}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.thumb.on{border-color:var(--gold)}
+.thumb .star{position:absolute;top:3px;left:5px;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.7);font-size:.95rem}
+.addThumb{flex:0 0 76px;width:76px;height:76px;border-radius:14px;border:2px dashed #e3cfa5;background:#fffdf7;color:var(--gold-d);font-weight:800;font-size:.78rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;transition:transform .15s ease}
+.addThumb .plus{font-size:1.5rem;line-height:1}
+.picBtns{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 2px}
+.smallbtn{padding:11px 14px;border-radius:11px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font-weight:800;min-height:46px;transition:transform .15s ease,background .2s ease}
+.smallbtn:hover{background:var(--cream)}
+.smallbtn:disabled{opacity:.4;cursor:not-allowed}
+label.f{font-size:.92rem;color:var(--muted);font-weight:800;display:block;margin:18px 0 6px}
+input[type=text],input[type=number],textarea{width:100%;padding:13px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font-size:1rem;font-family:inherit;transition:border-color .2s ease,box-shadow .2s ease}
+input:focus,textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,143,43,.22)}
+textarea{min-height:80px;resize:vertical}
+.switchRow{display:flex;align-items:center;gap:12px;margin:20px 0 4px;font-weight:800;cursor:pointer;background:var(--cream);border:1px solid var(--line);border-radius:14px;padding:14px}
+.switchRow .txt{flex:1}
+.switchRow .txt small{display:block;color:var(--muted);font-weight:600}
+.switch{position:relative;width:56px;height:32px;flex:0 0 auto}
+.switch input{opacity:0;width:100%;height:100%;position:absolute;inset:0;margin:0;cursor:pointer;z-index:2}
+.switch .track{position:absolute;inset:0;background:#d8c9b2;border-radius:999px;transition:background .25s ease}
+.switch .track::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.25);transition:transform .25s var(--ease)}
+.switch input:checked + .track{background:var(--green)}
+.switch input:checked + .track::after{transform:translateX(24px)}
+.variant{display:grid;grid-template-columns:1fr 120px auto;gap:8px;align-items:end;margin:10px 0;animation:fadeUp .3s ease both}
+.variant label{font-size:.8rem;color:var(--muted);font-weight:800;display:block;margin-bottom:4px}
+@media(max-width:520px){.variant{grid-template-columns:1fr 105px}.variant .rm{grid-column:1/-1}}
+.sheetBtns{display:flex;gap:10px;margin-top:24px}
+.sheetBtns .save{flex:1;font-size:1.08rem;padding:16px}
+.error{color:var(--bad);font-weight:800;min-height:1.4em;margin-top:14px}
+.toast{position:fixed;left:50%;transform:translate(-50%,16px);opacity:0;pointer-events:none;bottom:24px;background:var(--ink);color:#fff;font-weight:800;padding:12px 18px;border-radius:999px;transition:opacity .3s ease,transform .3s ease;z-index:200;max-width:92vw;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.25)}
 .toast.show{opacity:1;transform:translate(-50%,0)}
-.hiddenSection{display:none}
+.hiddenSection{display:none!important}
 @media(prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;animation-duration:.01ms!important}}
 </style>
 </head>
 <body>
+<header><div class="bar">
+<img id="logoImg" alt="Aileen's Kakanin logo">
+<div><h1>Admin</h1><div class="sub">Aileen's Kakanin</div></div>
+<a href="index.html">← View site</a>
+</div></header>
+
 <main>
-<h1>✏️ Admin Editor</h1>
-<p class="sub">Aileen's Kakanin — change <strong>name, details, prices, sizes and pictures</strong> (up to 5 pictures per product), and edit <strong>Ready Today</strong> items.</p>
-
-<div class="note">
-<strong>How to publish your changes:</strong>
-<ol style="margin:8px 0 0;padding-left:22px">
-<li>Pick a product below and change the name, details or price.</li>
-<li>Tap <strong>Download updated products.js</strong> (or <strong>Download ready-today.json</strong> for Ready Today).</li>
-<li>Send that file to Pablo (or Muse) to publish it.</li>
+<section class="publish">
+<h2>✏️ How to edit (same as Yummy admin)</h2>
+<ol>
+<li>Tap a product below to open it.</li>
+<li>Change pictures, name, details or price, then tap <strong>Save changes</strong>.</li>
+<li>Tap <strong>Download</strong> and send the file to Pablo to put it live.</li>
 </ol>
-<p style="margin:8px 0 0">Changes go live <strong>after</strong> the downloaded file is published — this page alone cannot change the live site (no backend). Nothing here needs a password.</p>
-</div>
-
-<div class="tabs" role="tablist">
-<button type="button" id="tabProducts" class="on" onclick="showTab('products')">🍰 Products &amp; prices</button>
-<button type="button" id="tabReady" onclick="showTab('ready')">🛍️ Ready Today</button>
-</div>
-
-<section id="sectionProducts">
-<h2>1. Choose a product</h2>
-<label for="productSel">Product</label>
-<select id="productSel"></select>
-
-<div class="card" id="productCard">
-<h2 style="margin-top:0">2. Name &amp; details</h2>
-<label for="fName">Product name</label>
-<input type="text" id="fName" autocomplete="off">
-<label for="fDesc">Details / description (shown under the name)</label>
-<textarea id="fDesc"></textarea>
-<label class="check"><input type="checkbox" id="fShow"> Show this product on the site</label>
-<p class="sub" style="margin:0">Untick to hide it from customers (you can tick it back any time).</p>
-
-<div id="variantBox">
-<h2>3. Sizes &amp; prices (CAD $)</h2>
-<p class="sub">Example: Size “12 pcs”, Price “8”. Add or remove sizes as needed — keep at least one.</p>
-<div id="variantList"></div>
-<button type="button" class="btn ghost" id="addVariantBtn">＋ Add a size / price</button>
-</div>
-<div id="seasonalPriceBox" class="hiddenSection">
-<h2>3. Price shown on site</h2>
-<label for="fPriceText">Price text (example: $10 / 6 pcs)</label>
-<input type="text" id="fPriceText" autocomplete="off">
-<p class="sub">Seasonal items are “ask on WhatsApp”, so the price is shown as text.</p>
-</div>
-
-<h2>4. Pictures (up to 5, square)</h2>
-<p class="sub">First picture is the <strong>★ Main picture</strong> customers see first.</p>
-<div class="pics" id="picList"></div>
-<p class="sub" id="countLine"></p>
 <div class="row">
-<label class="btn" for="fileInput" style="margin:0">＋ Add picture from phone</label>
-<input id="fileInput" type="file" accept="image/*" multiple hidden>
+<button class="btn" id="dlProducts" type="button"><span class="dot"></span>⬇ Download products file</button>
+<button class="btn ghost" id="dlReady" type="button"><span class="dot"></span>⬇ Download Ready Today file</button>
+<button class="btn ghost" id="undoBtn" type="button">Undo my changes</button>
 </div>
-<p class="error" id="productError" role="alert"></p>
-</div>
-
-<h2>5. Download &amp; send to publish</h2>
-<div class="row">
-<button class="btn" id="exportBtn" type="button">⬇ Download updated products.js</button>
-<button class="btn ghost" id="copyBtn" type="button">Copy products.js text</button>
-<button class="btn ghost" id="resetBtn" type="button">Undo my changes</button>
-<a class="btn ghost" href="index.html">← Back to site</a>
-</div>
+<p style="color:var(--muted);font-weight:600;font-size:.9rem;margin-top:10px">Saved changes go live after Pablo publishes the downloaded file. This admin has no password.</p>
 </section>
 
-<section id="sectionReady" class="hiddenSection">
-<h2>Ready Today items</h2>
-<p class="sub">These show in the “Ready Today” section for same-day pickup. Quantity 0 = sold out / hidden. Up to 5 pictures each.</p>
-<div id="readyList"></div>
-<div class="row">
-<button type="button" class="btn ghost" id="addReadyBtn">＋ Add Ready Today item</button>
-</div>
-<p class="error" id="readyError" role="alert"></p>
-<h2>Download &amp; send to publish</h2>
-<div class="row">
-<button class="btn" id="exportReadyBtn" type="button">⬇ Download ready-today.json</button>
-<button class="btn ghost" id="copyReadyBtn" type="button">Copy ready-today.json text</button>
-<button class="btn ghost" id="resetReadyBtn" type="button">Undo Ready Today changes</button>
-<a class="btn ghost" href="index.html">← Back to site</a>
-</div>
-</section>
+<label class="searchBox"><span aria-hidden="true">🔎</span>
+<input id="search" type="search" placeholder="Search products… try &quot;biko&quot;" autocomplete="off" aria-label="Search products"></label>
 
-<p class="sub" style="margin-top:24px">Tip: after downloading, send the file to Pablo on Messenger/WhatsApp and say “publish this”. The site updates about a minute after publishing.</p>
+<nav class="chips" aria-label="Admin sections">
+<button type="button" class="chip on" data-tab="all">All products</button>
+<button type="button" class="chip" data-tab="menu">Menu</button>
+<button type="button" class="chip" data-tab="combos">Combos</button>
+<button type="button" class="chip" data-tab="seasonal">Seasonal</button>
+<button type="button" class="chip" data-tab="ready">🛍️ Ready Today</button>
+<button type="button" class="chip" data-tab="orders">🧾 Orders</button>
+</nav>
+
+<p class="hint" id="hint">Tap a product to edit it — pictures, name, details, price, show/hide.</p>
+<div class="grid" id="grid"></div>
+
+<section class="orders hiddenSection" id="ordersSection">
+<h2>🧾 Orders</h2>
+<p>Customer orders arrive on <strong>Aileen's WhatsApp and SMS</strong> — <strong>587-501-1927</strong>. When a customer taps “Send order” on the site, their order opens in WhatsApp to Aileen.</p>
+<p><strong>Confirm the order by replying in WhatsApp.</strong> The order is confirmed only when Aileen replies. Payment is cash or Interac e-Transfer on pickup.</p>
+<a class="btn green big" href="https://wa.me/15875011927" target="_blank" rel="noopener">💬 Open WhatsApp</a>
+<a class="btn big" href="sms:+15875011927">✉️ Open SMS / messages</a>
+<div class="note">There is no saved orders list in this admin — orders are in the WhatsApp chat, not stored here. Check WhatsApp for new orders, pickup date/time, and customer name.</div>
+</section>
 </main>
+
+<div class="sheetWrap" id="sheetWrap" role="dialog" aria-modal="true" aria-label="Edit product">
+<div class="sheet" id="sheet"></div>
+</div>
 <div class="toast" id="toast"></div>
 
 <script src="images.js"></script>
@@ -147,276 +173,314 @@ const $=s=>document.querySelector(s);
 const ORIGINAL=JSON.parse(JSON.stringify(window.PRODUCTS));
 let DATA=JSON.parse(JSON.stringify(window.PRODUCTS));
 let READY=[],READY_ORIGINAL=[];
-const GROUPS=[["menu","Menu"],["combos","Combo bilao"],["seasonal","Sometimes available"]];
+let tab="all",query="";
+let draft=null; // {kind:'product'|'ready',group,id,index,isNew,item:{...},selPic:0}
+const GROUPS=[["menu","Menu"],["combos","Combos"],["seasonal","Seasonal"]];
+const GROUP_LABEL={menu:"Menu",combos:"Combo bilao",seasonal:"Seasonal",ready:"Ready Today"};
 function picSrc(p){return (window.IMG&&IMG[p])||p}
 function esc(t){return String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function money(n){return "$"+Number(n).toFixed(Number(n)%1?2:0)}
 let toastTimer;
-function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),2600)}
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),2800)}
+if(window.IMG&&IMG.logo)$("#logoImg").src=IMG.logo;
 
-window.showTab=which=>{
- $("#sectionProducts").classList.toggle("hiddenSection",which!=="products");
- $("#sectionReady").classList.toggle("hiddenSection",which!=="ready");
- $("#tabProducts").classList.toggle("on",which==="products");
- $("#tabReady").classList.toggle("on",which==="ready");
- window.scrollTo({top:0,behavior:"smooth"});
-};
-
-/* ---------- validation (pure, also used before export) ---------- */
-function validateProducts(data){
- for(const [g] of GROUPS){
-  for(const p of data[g]||[]){
-   if(!String(p.name||"").trim())return `A product in ${g} has an empty name. Please add a name.`;
-   if((p.pictures||[]).length>MAX)return `${p.name} has more than 5 pictures.`;
-   if(Array.isArray(p.variants)){
-    if(!p.variants.length)return `${p.name} needs at least one size / price.`;
-    for(const v of p.variants){
-     if(!String(v[0]||"").trim())return `${p.name}: a size name is empty (example: 12 pcs).`;
-     const price=Number(v[1]);
-     if(v[1]===""||v[1]==null||!isFinite(price)||price<0)return `${p.name} (${v[0]}): price must be a number, 0 or more.`;
-    }
-   }else if(!String(p.price||"").trim()){
-    return `${p.name}: price text is empty (example: $10 / 6 pcs).`;
+/* ---------- list ---------- */
+function priceSummary(p){
+ if(Array.isArray(p.variants)&&p.variants.length)
+  return p.variants.length===1?money(p.variants[0][1]):money(Math.min(...p.variants.map(v=>+v[1]||0)))+" – "+money(Math.max(...p.variants.map(v=>+v[1]||0)));
+ return p.price||"";
+}
+function matches(name){return !query||name.toLowerCase().includes(query)}
+function renderList(){
+ const grid=$("#grid"),orders=$("#ordersSection");
+ const isOrders=tab==="orders";
+ orders.classList.toggle("hiddenSection",!isOrders);
+ grid.classList.toggle("hiddenSection",isOrders);
+ $("#hint").textContent=isOrders?"Orders are in Aileen's WhatsApp — open it below.":
+  tab==="ready"?"Tap a Ready Today item to edit it. Quantity 0 = sold out / hidden.":
+  "Tap a product to edit it — pictures, name, details, price, show/hide.";
+ if(isOrders)return;
+ let cards=[];
+ if(tab!=="ready"){
+  for(const [g] of GROUPS){
+   if(tab!=="all"&&tab!==g)continue;
+   for(const p of DATA[g]){
+    if(!matches(p.name))continue;
+    const pic=(p.pictures||[])[0];
+    cards.push(`<button type="button" class="card" onclick="openProduct('${g}','${p.id}')" aria-label="Edit ${esc(p.name)}">
+     <span class="badge ${p.hidden?"hiddenB":""}">${p.hidden?"Hidden":"Showing"}</span>
+     ${pic?`<img src="${picSrc(pic)}" alt="${esc(p.name)}">`:`<span class="noimg">🍰</span>`}
+     <span class="body"><span class="cat">${GROUP_LABEL[g]}</span><h3>${esc(p.name)}</h3>
+     <span class="price">${esc(priceSummary(p))}</span>
+     <span class="cat">${(p.pictures||[]).length} of 5 pictures · Tap to edit ✏️</span></span></button>`);
    }
   }
+ }
+ if(tab==="all"||tab==="ready"){
+  READY.forEach((i,idx)=>{
+   if(!matches(i.name||""))return;
+   const pic=(i.images||[])[0],out=!(+i.quantity>0);
+   cards.push(`<button type="button" class="card" onclick="openReady(${idx})" aria-label="Edit ${esc(i.name)}">
+    <span class="badge ${out?"out":""}">${out?"Sold out":i.quantity+" left"}</span>
+    ${pic?`<img src="${picSrc(pic)}" alt="${esc(i.name)}">`:`<span class="noimg">🛍️</span>`}
+    <span class="body"><span class="cat">Ready Today</span><h3>${esc(i.name||"New item")}</h3>
+    <span class="price">${money(i.price||0)}</span>
+    <span class="cat">${(i.images||[]).length} of 5 pictures · Tap to edit ✏️</span></span></button>`);
+  });
+  if(tab==="ready")cards.push(`<button type="button" class="card addCard" onclick="openNewReady()"><span class="plus">＋</span>Add Ready Today item</button>`);
+ }
+ grid.innerHTML=cards.length?cards.join(""):`<div class="empty">No products found${query?` for “${esc(query)}”`:""}. Try another search.</div>`;
+ markDirty();
+}
+document.querySelectorAll(".chip").forEach(c=>c.onclick=()=>{
+ document.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x===c));
+ tab=c.dataset.tab;renderList();
+ window.scrollTo({top:0,behavior:"smooth"});
+});
+$("#search").oninput=e=>{query=e.target.value.trim().toLowerCase();if(tab==="orders"){tab="all";document.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x.dataset.tab==="all"))}renderList()};
+
+/* ---------- dirty / publish ---------- */
+function markDirty(){
+ $("#dlProducts").classList.toggle("dirty",JSON.stringify(DATA)!==JSON.stringify(ORIGINAL));
+ $("#dlReady").classList.toggle("dirty",JSON.stringify(READY)!==JSON.stringify(READY_ORIGINAL));
+}
+function validateProducts(data){
+ for(const [g] of GROUPS)for(const p of data[g]||[]){
+  if(!String(p.name||"").trim())return "A product has an empty name. Please add a name.";
+  if((p.pictures||[]).length>MAX)return p.name+" has more than 5 pictures.";
+  if(Array.isArray(p.variants)){
+   if(!p.variants.length)return p.name+" needs at least one size / price.";
+   for(const v of p.variants){
+    if(!String(v[0]||"").trim())return p.name+": a size name is empty (example: 12 pcs).";
+    if(v[1]===""||v[1]==null||!isFinite(Number(v[1]))||Number(v[1])<0)return p.name+" ("+v[0]+"): price must be a number, 0 or more.";
+   }
+  }else if(!String(p.price||"").trim())return p.name+": price text is empty (example: $10 / 6 pcs).";
  }
  return "";
 }
 function validateReady(items){
  for(const i of items){
   if(!String(i.name||"").trim())return "A Ready Today item has an empty name.";
-  const price=Number(i.price);
-  if(i.price===""||i.price==null||!isFinite(price)||price<0)return `${i.name}: price must be a number, 0 or more.`;
-  const q=Number(i.quantity);
-  if(!Number.isInteger(q)||q<0)return `${i.name}: quantity left must be a whole number, 0 or more.`;
-  if((i.images||[]).length>MAX)return `${i.name} has more than 5 pictures.`;
+  if(i.price===""||i.price==null||!isFinite(Number(i.price))||Number(i.price)<0)return i.name+": price must be a number, 0 or more.";
+  if(!Number.isInteger(Number(i.quantity))||Number(i.quantity)<0)return i.name+": quantity left must be a whole number, 0 or more.";
+  if((i.images||[]).length>MAX)return i.name+" has more than 5 pictures.";
  }
  return "";
 }
-
-/* ---------- products ---------- */
-function buildSelect(keep){
- const sel=$("#productSel");const cur=keep||sel.value;
- sel.innerHTML=GROUPS.map(([g,label])=>
-  `<optgroup label="${label}">`+DATA[g].map(p=>`<option value="${g}:${p.id}">${esc(p.name)}${p.hidden?" (hidden)":""}</option>`).join("")+"</optgroup>").join("");
- if(cur)sel.value=cur;
+function download(filename,text,type){
+ const a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob([text],{type}));a.download=filename;a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),4000);
 }
-function current(){
- const [g,id]=$("#productSel").value.split(":");
- return DATA[g].find(p=>p.id===id);
+function productsText(){
+ return "// Aileen's Kakanin product data.\n"+
+ "// Edit with admin.html (tap a product, Save changes), then publish the exported products.js.\n"+
+ "// pictures: max 5, main first; keys in images.js, file paths, or data URIs.\n"+
+ "// variants are [size label, price CAD]; seasonal items use a price text. hidden:true hides a product.\n"+
+ "window.PRODUCTS = "+JSON.stringify(DATA,null,1)+";\n";
 }
-function renderProduct(){
- const p=current();if(!p)return;
- p.pictures=(p.pictures||[]).slice(0,MAX);
- $("#fName").value=p.name||"";
- $("#fDesc").value=p.desc||"";
- $("#fShow").checked=!p.hidden;
- const hasVariants=Array.isArray(p.variants);
- $("#variantBox").classList.toggle("hiddenSection",!hasVariants);
- $("#seasonalPriceBox").classList.toggle("hiddenSection",hasVariants);
- if(hasVariants)renderVariants(p);else $("#fPriceText").value=p.price||"";
- renderPics(p);
- $("#productError").textContent="";
-}
-function renderVariants(p){
- $("#variantList").innerHTML=p.variants.map((v,i)=>`
- <div class="variant">
-  <div><label for="vlabel-${i}">Size / pack</label>
-  <input type="text" id="vlabel-${i}" value="${esc(v[0])}" oninput="setVariant(${i},0,this.value)" autocomplete="off"></div>
-  <div><label for="vprice-${i}">Price $ CAD</label>
-  <input type="number" id="vprice-${i}" value="${esc(v[1])}" min="0" step="0.01" inputmode="decimal" oninput="setVariant(${i},1,this.value)"></div>
-  <button type="button" class="smallbtn rm" onclick="removeVariant(${i})" ${p.variants.length<=1?"disabled title='Keep at least one size'":""}>Remove size</button>
- </div>`).join("");
-}
-window.setVariant=(i,idx,val)=>{
- const p=current();
- p.variants[i][idx]=idx===1?(val===""?"":Number(val)):val;
- $("#productError").textContent="";
+$("#dlProducts").onclick=()=>{
+ const err=validateProducts(DATA);
+ if(err){toast("Please fix: "+err);return}
+ download("products.js",productsText(),"text/javascript");
+ toast("Downloaded — send products.js to Pablo to publish");
 };
+$("#dlReady").onclick=()=>{
+ const err=validateReady(READY);
+ if(err){toast("Please fix: "+err);return}
+ const clean=READY.map(i=>({name:String(i.name).trim(),details:i.details||"",price:Number(i.price),
+  quantity:Number(i.quantity),pickupNote:i.pickupNote||"",images:(i.images||[]).slice(0,MAX)}));
+ download("ready-today.json",JSON.stringify(clean,null,2)+"\n","application/json");
+ toast("Downloaded — send ready-today.json to Pablo to publish");
+};
+$("#undoBtn").onclick=()=>{
+ DATA=JSON.parse(JSON.stringify(ORIGINAL));
+ READY=JSON.parse(JSON.stringify(READY_ORIGINAL));
+ closeSheet();renderList();toast("All my changes undone");
+};
+
+/* ---------- edit sheet ---------- */
+function picsOf(){return draft.kind==="ready"?draft.item.images:draft.item.pictures}
+window.openProduct=(group,id)=>{
+ const p=DATA[group].find(x=>x.id===id);if(!p)return;
+ draft={kind:"product",group,id,isNew:false,selPic:0,item:JSON.parse(JSON.stringify(p))};
+ draft.item.pictures=(draft.item.pictures||[]).slice(0,MAX);
+ renderSheet();openSheet();
+};
+window.openReady=idx=>{
+ draft={kind:"ready",index:idx,isNew:false,selPic:0,item:JSON.parse(JSON.stringify(READY[idx]))};
+ draft.item.images=(draft.item.images||[]).slice(0,MAX);
+ renderSheet();openSheet();
+};
+window.openNewReady=()=>{
+ draft={kind:"ready",index:-1,isNew:true,selPic:0,
+  item:{name:"",details:"",price:0,quantity:1,pickupNote:"Ready now, pickup today in Beverly",images:[]}};
+ renderSheet();openSheet();
+};
+function openSheet(){$("#sheetWrap").classList.add("open");document.body.style.overflow="hidden"}
+function closeSheet(){$("#sheetWrap").classList.remove("open");document.body.style.overflow="";draft=null}
+window.closeSheet=closeSheet;
+$("#sheetWrap").addEventListener("click",e=>{if(e.target.id==="sheetWrap")closeSheet()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&draft)closeSheet()});
+
+function renderSheet(){
+ const it=draft.item,pics=picsOf(),sel=Math.min(draft.selPic,Math.max(0,pics.length-1));
+ draft.selPic=sel;
+ const isReady=draft.kind==="ready";
+ const title=draft.isNew?"Add Ready Today item":"Edit "+(it.name||"item");
+ let fields="";
+ if(isReady){
+  fields=`
+  <label class="f" for="fName">Item name</label>
+  <input type="text" id="fName" value="${esc(it.name)}" autocomplete="off" placeholder="Example: Suman Malagkit">
+  <label class="f" for="fDesc">Details</label>
+  <textarea id="fDesc" placeholder="Example: 6 pcs, banana-leaf wrapped">${esc(it.details)}</textarea>
+  <label class="f" for="fPrice">Price $ CAD</label>
+  <input type="number" id="fPrice" value="${esc(it.price)}" min="0" step="0.01" inputmode="decimal">
+  <label class="f" for="fQty">Quantity left (0 = sold out / hidden)</label>
+  <input type="number" id="fQty" value="${esc(it.quantity)}" min="0" step="1" inputmode="numeric">
+  <label class="f" for="fNote">Pickup note</label>
+  <input type="text" id="fNote" value="${esc(it.pickupNote)}" autocomplete="off">`;
+ }else{
+  const hasVariants=Array.isArray(it.variants);
+  fields=`
+  <label class="f" for="fName">Product name</label>
+  <input type="text" id="fName" value="${esc(it.name)}" autocomplete="off">
+  <label class="f" for="fDesc">Details (shown under the name)</label>
+  <textarea id="fDesc">${esc(it.desc)}</textarea>
+  <label class="switchRow"><span class="txt">Show on site<small>Off = hidden from customers</small></span>
+   <span class="switch"><input type="checkbox" id="fShow" ${it.hidden?"":"checked"} aria-label="Show on site"><span class="track"></span></span></label>
+  ${hasVariants?`
+  <label class="f">Sizes &amp; prices (CAD $)</label>
+  <div id="variantList">${it.variants.map((v,i)=>`
+   <div class="variant">
+    <div><label for="vl-${i}">Size / pack</label><input type="text" id="vl-${i}" value="${esc(v[0])}" autocomplete="off"></div>
+    <div><label for="vp-${i}">Price $</label><input type="number" id="vp-${i}" value="${esc(v[1])}" min="0" step="0.01" inputmode="decimal"></div>
+    <button type="button" class="smallbtn rm" onclick="removeVariant(${i})" ${it.variants.length<=1?"disabled":""}>Remove size</button>
+   </div>`).join("")}</div>
+  <button type="button" class="smallbtn" onclick="addVariant()">＋ Add a size / price</button>`
+  :`
+  <label class="f" for="fPriceText">Price shown on site</label>
+  <input type="text" id="fPriceText" value="${esc(it.price)}" autocomplete="off" placeholder="Example: $10 / 6 pcs">`}`;
+ }
+ $("#sheet").innerHTML=`
+ <div class="sheetHead"><h2>${esc(title)}</h2>
+ <button type="button" class="closeBtn" onclick="closeSheet()" aria-label="Close">×</button></div>
+ <label class="f" style="margin-top:0">Pictures (${pics.length} of 5) — first is ★ Main</label>
+ ${pics.length?`<img class="mainPic" src="${picSrc(pics[sel])}" alt="${esc(it.name||"item")} picture ${sel+1}">`
+  :`<div class="noMain">🍰</div>`}
+ <div class="thumbs">
+  ${pics.map((pic,i)=>`<button type="button" class="thumb ${i===sel?"on":""}" onclick="selectPic(${i})" aria-label="Picture ${i+1}${i===0?", main picture":""}">
+   <img src="${picSrc(pic)}" alt="">${i===0?'<span class="star">★</span>':""}</button>`).join("")}
+  ${pics.length<MAX?`<label class="addThumb" for="fileInput"><span class="plus">＋</span>Add picture</label>
+   <input id="fileInput" type="file" accept="image/*" multiple hidden onchange="addPics(this)">`:""}
+ </div>
+ ${pics.length?`<div class="picBtns">
+  <button type="button" class="smallbtn" onclick="makeMain()" ${sel===0?"disabled":""}>★ Make main picture</button>
+  <button type="button" class="smallbtn" onclick="movePic(-1)" ${sel===0?"disabled":""}>← Move earlier</button>
+  <button type="button" class="smallbtn" onclick="movePic(1)" ${sel===pics.length-1?"disabled":""}>Move later →</button>
+  <button type="button" class="smallbtn" onclick="removePic()">✕ Remove picture</button>
+ </div>`:`<p style="color:var(--muted);font-weight:600">No pictures yet — tap “Add picture”.</p>`}
+ ${fields}
+ <p class="error" id="sheetError" role="alert"></p>
+ <div class="sheetBtns">
+  <button type="button" class="btn ghost" onclick="closeSheet()">Cancel</button>
+  <button type="button" class="btn save" onclick="saveSheet()">✓ Save changes</button>
+ </div>
+ ${isReady&&!draft.isNew?`<div class="sheetBtns"><button type="button" class="btn danger" style="flex:1" onclick="deleteReady()">Remove this Ready Today item</button></div>`:""}`;
+}
+function readFields(){
+ const it=draft.item;
+ it.name=$("#fName").value;
+ if(draft.kind==="ready"){
+  it.details=$("#fDesc").value;
+  it.price=$("#fPrice").value===""?"":Number($("#fPrice").value);
+  it.quantity=$("#fQty").value===""?"":Number($("#fQty").value);
+  it.pickupNote=$("#fNote").value;
+ }else{
+  it.desc=$("#fDesc").value;
+  if($("#fShow").checked)delete it.hidden;else it.hidden=true;
+  if(Array.isArray(it.variants))
+   it.variants=it.variants.map((v,i)=>[$("#vl-"+i).value,$("#vp-"+i).value===""?"":Number($("#vp-"+i).value)]);
+  else it.price=$("#fPriceText").value;
+ }
+}
+window.selectPic=i=>{readFields();draft.selPic=i;renderSheet()};
+window.makeMain=()=>{
+ readFields();const pics=picsOf();
+ const [pic]=pics.splice(draft.selPic,1);pics.unshift(pic);draft.selPic=0;
+ renderSheet();toast("Now the main picture ★");
+};
+window.movePic=d=>{
+ readFields();const pics=picsOf(),j=draft.selPic+d;
+ if(j<0||j>=pics.length)return;
+ [pics[draft.selPic],pics[j]]=[pics[j],pics[draft.selPic]];draft.selPic=j;renderSheet();
+};
+window.removePic=()=>{
+ readFields();picsOf().splice(draft.selPic,1);
+ draft.selPic=Math.max(0,draft.selPic-1);renderSheet();toast("Picture removed");
+};
+window.addVariant=()=>{readFields();draft.item.variants.push(["",0]);renderSheet();
+ const el=$("#vl-"+(draft.item.variants.length-1));if(el)el.focus()};
 window.removeVariant=i=>{
- const p=current();
- if(p.variants.length<=1){toast("Keep at least one size / price");return}
- p.variants.splice(i,1);renderVariants(p);toast("Size removed");
+ readFields();
+ if(draft.item.variants.length<=1){toast("Keep at least one size / price");return}
+ draft.item.variants.splice(i,1);renderSheet();toast("Size removed");
 };
-$("#addVariantBtn").onclick=()=>{
- const p=current();p.variants.push(["",0]);renderVariants(p);
- const el=$("#vlabel-"+(p.variants.length-1));if(el)el.focus();
- toast("New size added — type the size and price");
-};
-$("#fName").oninput=e=>{const p=current();p.name=e.target.value;buildSelect($("#productSel").value);$("#countLine").textContent=`${p.name}: ${p.pictures.length} of 5 pictures.`};
-$("#fDesc").oninput=e=>{current().desc=e.target.value};
-$("#fShow").onchange=e=>{const p=current();if(e.target.checked)delete p.hidden;else p.hidden=true;buildSelect($("#productSel").value);toast(e.target.checked?"Will show on site after publishing":"Will be hidden after publishing")};
-$("#fPriceText").oninput=e=>{current().price=e.target.value};
-$("#productSel").onchange=renderProduct;
-$("#resetBtn").onclick=()=>{DATA=JSON.parse(JSON.stringify(ORIGINAL));buildSelect();renderProduct();toast("Product changes undone")};
-
-function picsHtml(pics,owner,moveFn,removeFn){
- return pics.map((pic,i)=>`
-  <div class="pic">
-   <img src="${picSrc(pic)}" alt="${esc(owner)} picture ${i+1}">
-   <div class="tag">${i===0?"★ Main picture":"Picture "+(i+1)}</div>
-   <div class="btns">
-    <button type="button" onclick="${moveFn}(${i},-1)" ${i===0?"disabled":""}>← Move earlier</button>
-    <button type="button" onclick="${moveFn}(${i},1)" ${i===pics.length-1?"disabled":""}>Move later →</button>
-    <button type="button" onclick="${removeFn}(${i})">✕ Remove picture</button>
-   </div>
-  </div>`).join("")||`<p class="sub">No pictures yet — add one below.</p>`;
-}
-function renderPics(p){
- $("#picList").innerHTML=picsHtml(p.pictures,p.name,"movePic","removePic");
- $("#countLine").textContent=`${p.name}: ${p.pictures.length} of 5 pictures.`;
- document.querySelector('label[for="fileInput"]').style.opacity=p.pictures.length>=MAX?.5:1;
-}
-window.movePic=(i,d)=>{
- const p=current(),j=i+d;
- if(j<0||j>=p.pictures.length)return;
- [p.pictures[i],p.pictures[j]]=[p.pictures[j],p.pictures[i]];
- renderPics(p);toast(j===0?"Now the main picture ★":"Picture moved");
-};
-window.removePic=i=>{const p=current();p.pictures.splice(i,1);renderPics(p);toast("Picture removed")};
-
 function resizeToDataUri(file){
  return new Promise((resolve,reject)=>{
   const url=URL.createObjectURL(file),im=new Image();
-  im.onload=()=>{
-   URL.revokeObjectURL(url);
-   const max=800,scale=Math.min(1,max/Math.max(im.width,im.height));
+  im.onload=()=>{URL.revokeObjectURL(url);
+   const scale=Math.min(1,800/Math.max(im.width,im.height));
    const c=document.createElement("canvas");
    c.width=Math.round(im.width*scale);c.height=Math.round(im.height*scale);
    c.getContext("2d").drawImage(im,0,0,c.width,c.height);
-   resolve(c.toDataURL("image/webp",.78));
-  };
+   resolve(c.toDataURL("image/webp",.78))};
   im.onerror=reject;im.src=url;
  });
 }
-async function addPictures(list,files){
+window.addPics=async input=>{
+ readFields();const files=[...input.files],pics=picsOf();
  for(const f of files){
-  if(list.length>=MAX){toast("Max 5 pictures reached");break}
-  try{list.push(await resizeToDataUri(f))}catch(_){toast("That picture could not be read")}
+  if(pics.length>=MAX){toast("Max 5 pictures reached");break}
+  try{pics.push(await resizeToDataUri(f))}catch(_){toast("That picture could not be read")}
  }
-}
-$("#fileInput").onchange=async e=>{
- const p=current(),files=[...e.target.files];e.target.value="";
- if(p.pictures.length>=MAX){toast("Already 5 pictures — remove one first");return}
- await addPictures(p.pictures,files);
- renderPics(p);toast("Picture added — download products.js to publish");
+ draft.selPic=pics.length-1;renderSheet();toast("Picture added — tap Save changes");
+};
+window.saveSheet=()=>{
+ readFields();const it=draft.item;
+ let err="";
+ if(draft.kind==="ready")err=validateReady([it]);
+ else{
+  const probe=JSON.parse(JSON.stringify(DATA));
+  const i=probe[draft.group].findIndex(p=>p.id===draft.id);
+  probe[draft.group][i]=it;err=validateProducts(probe);
+ }
+ if(err){$("#sheetError").textContent=err;$("#sheetError").scrollIntoView({behavior:"smooth",block:"center"});return}
+ if(draft.kind==="ready"){
+  if(draft.isNew)READY.push(it);else READY[draft.index]=it;
+ }else{
+  const i=DATA[draft.group].findIndex(p=>p.id===draft.id);
+  DATA[draft.group][i]=it;
+ }
+ const name=it.name;
+ closeSheet();renderList();
+ toast("✓ Saved "+name+" — now tap Download to publish");
+};
+window.deleteReady=()=>{
+ READY.splice(draft.index,1);
+ closeSheet();renderList();toast("Ready Today item removed — tap Download to publish");
 };
 
-function exportText(){
- return "// Aileen's Kakanin product data.\n"+
- "// Edit name/details/prices/sizes/pictures (max 5, main first) and hide/show\n"+
- "// with admin.html, then publish the exported products.js.\n"+
- "// pictures entries are keys in images.js (window.IMG), relative file paths,\n"+
- "// or data URIs (pictures added with admin.html are stored as data URIs).\n"+
- "// variants are [size label, price CAD]; seasonal items use a price text.\n"+
- "// hidden:true hides a product from the site.\n"+
- "window.PRODUCTS = "+JSON.stringify(DATA,null,1)+";\n";
-}
-function download(filename,text,type){
- const a=document.createElement("a");
- a.href=URL.createObjectURL(new Blob([text],{type}));
- a.download=filename;a.click();
- setTimeout(()=>URL.revokeObjectURL(a.href),4000);
-}
-function checkProducts(){
- const err=validateProducts(DATA);
- $("#productError").textContent=err;
- if(err){toast("Please fix: "+err);$("#productError").scrollIntoView({behavior:"smooth",block:"center"})}
- return !err;
-}
-$("#exportBtn").onclick=()=>{
- if(!checkProducts())return;
- download("products.js",exportText(),"text/javascript");
- toast("Downloaded — send products.js to Pablo to publish");
-};
-$("#copyBtn").onclick=async()=>{
- if(!checkProducts())return;
- try{await navigator.clipboard.writeText(exportText());toast("Copied — paste it to Pablo/Muse")}
- catch(_){toast("Copy blocked — use Download instead")}
-};
-
-/* ---------- Ready Today ---------- */
-function normalizeReady(items){
- return (items||[]).map(i=>({
-  name:i.name||"",details:i.details||"",price:i.price??0,
-  quantity:i.quantity??0,pickupNote:i.pickupNote||"",
-  images:((i.images||(i.image?[i.image]:[])).slice(0,MAX))
- }));
-}
-function renderReady(){
- $("#readyList").innerHTML=READY.length?READY.map((i,idx)=>`
- <div class="card">
-  <h2 style="margin-top:0">${esc(i.name||"New Ready Today item")}</h2>
-  <label for="rname-${idx}">Item name</label>
-  <input type="text" id="rname-${idx}" value="${esc(i.name)}" oninput="setReady(${idx},'name',this.value)" autocomplete="off">
-  <label for="rdetails-${idx}">Details (example: 6 pcs, banana-leaf wrapped)</label>
-  <textarea id="rdetails-${idx}" oninput="setReady(${idx},'details',this.value)">${esc(i.details)}</textarea>
-  <label for="rprice-${idx}">Price $ CAD</label>
-  <input type="number" id="rprice-${idx}" value="${esc(i.price)}" min="0" step="0.01" inputmode="decimal" oninput="setReady(${idx},'price',this.value)">
-  <label for="rqty-${idx}">Quantity left (0 = sold out / hidden)</label>
-  <input type="number" id="rqty-${idx}" value="${esc(i.quantity)}" min="0" step="1" inputmode="numeric" oninput="setReady(${idx},'quantity',this.value)">
-  <label for="rnote-${idx}">Pickup note (example: Ready now, pickup today in Beverly)</label>
-  <input type="text" id="rnote-${idx}" value="${esc(i.pickupNote)}" oninput="setReady(${idx},'pickupNote',this.value)" autocomplete="off">
-  <label>Pictures (up to 5, square, first is ★ Main)</label>
-  <div class="pics">${picsHtml(i.images,i.name||"Ready Today item",`moveReadyPic.bind(null,${idx})`,`removeReadyPic.bind(null,${idx})`)}</div>
-  <div class="row">
-   <label class="btn ghost" for="rfile-${idx}" style="margin:0">＋ Add picture from phone</label>
-   <input id="rfile-${idx}" type="file" accept="image/*" multiple hidden onchange="addReadyPics(${idx},this)">
-   <button type="button" class="btn danger" onclick="removeReady(${idx})">Remove this item</button>
-  </div>
- </div>`).join("")
- :`<div class="card"><strong>No Ready Today items.</strong><p class="sub">Tap “Add Ready Today item” when Aileen has something ready for same-day pickup.</p></div>`;
-}
-window.setReady=(idx,field,val)=>{
- READY[idx][field]=(field==="price"||field==="quantity")?(val===""?"":Number(val)):val;
- $("#readyError").textContent="";
-};
-window.removeReady=idx=>{READY.splice(idx,1);renderReady();toast("Ready Today item removed")};
-$("#addReadyBtn").onclick=()=>{
- READY.push({name:"",details:"",price:0,quantity:1,pickupNote:"Ready now, pickup today in Beverly",images:[]});
- renderReady();
- const el=$("#rname-"+(READY.length-1));if(el){el.focus();el.scrollIntoView({behavior:"smooth",block:"center"})}
-};
-window.moveReadyPic=(idx,i,d)=>{
- const pics=READY[idx].images,j=i+d;
- if(j<0||j>=pics.length)return;
- [pics[i],pics[j]]=[pics[j],pics[i]];renderReady();toast(j===0?"Now the main picture ★":"Picture moved");
-};
-window.removeReadyPic=(idx,i)=>{READY[idx].images.splice(i,1);renderReady();toast("Picture removed")};
-window.addReadyPics=async(idx,input)=>{
- const files=[...input.files];input.value="";
- if(READY[idx].images.length>=MAX){toast("Already 5 pictures — remove one first");return}
- await addPictures(READY[idx].images,files);
- renderReady();toast("Picture added — download ready-today.json to publish");
-};
-function readyExportText(){
- const clean=READY.map(i=>({name:String(i.name).trim(),details:i.details||"",price:Number(i.price),
-  quantity:Number(i.quantity),pickupNote:i.pickupNote||"",images:(i.images||[]).slice(0,MAX)}));
- return JSON.stringify(clean,null,2)+"\n";
-}
-function checkReady(){
- const err=validateReady(READY);
- $("#readyError").textContent=err;
- if(err){toast("Please fix: "+err);$("#readyError").scrollIntoView({behavior:"smooth",block:"center"})}
- return !err;
-}
-$("#exportReadyBtn").onclick=()=>{
- if(!checkReady())return;
- download("ready-today.json",readyExportText(),"application/json");
- toast("Downloaded — send ready-today.json to Pablo to publish");
-};
-$("#copyReadyBtn").onclick=async()=>{
- if(!checkReady())return;
- try{await navigator.clipboard.writeText(readyExportText());toast("Copied — paste it to Pablo/Muse")}
- catch(_){toast("Copy blocked — use Download instead")}
-};
-$("#resetReadyBtn").onclick=()=>{READY=JSON.parse(JSON.stringify(READY_ORIGINAL));renderReady();toast("Ready Today changes undone")};
-
-buildSelect();renderProduct();
+/* ---------- load Ready Today ---------- */
+renderList();
 fetch("ready-today.json",{cache:"no-store"}).then(r=>r.json()).then(items=>{
- READY=normalizeReady(items);
+ READY=(items||[]).map(i=>({name:i.name||"",details:i.details||"",price:i.price??0,
+  quantity:i.quantity??0,pickupNote:i.pickupNote||"",
+  images:((i.images||(i.image?[i.image]:[])).slice(0,MAX))}));
  READY_ORIGINAL=JSON.parse(JSON.stringify(READY));
- renderReady();
-}).catch(()=>{READY=[];READY_ORIGINAL=[];renderReady()});
+ renderList();
+}).catch(()=>{READY=[];READY_ORIGINAL=[];renderList()});
 </script>
 </body>
 </html>
