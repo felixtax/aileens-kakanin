@@ -72,13 +72,6 @@ select,input,textarea{width:100%;padding:11px 12px;border-radius:10px;border:1px
 .price{color:var(--gold);font-weight:800}
 .empty{background:var(--panel);border:1px dashed var(--gold2);border-radius:16px;padding:20px;text-align:center;color:var(--muted)}
 .left{color:var(--ok);font-weight:700;font-size:.9rem}
-.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
-.gallery figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
-.gallery figure{transition:transform .25s ease,border-color .25s ease;cursor:pointer}
-.gallery figure:hover{transform:translateY(-3px);border-color:var(--gold2)}
-.gallery img{aspect-ratio:1/1;width:100%;object-fit:cover;transition:transform .45s ease}
-.gallery figure:hover img{transform:scale(1.05)}
-.gallery figcaption{padding:10px 12px;color:var(--muted);font-size:.9rem}
 #cartbar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(16,12,8,.98);border-top:1px solid var(--gold2);padding:10px 16px;transform:translateY(110%);transition:transform .35s cubic-bezier(.22,1,.36,1);visibility:hidden}
 #cartbar.show{transform:translateY(0);visibility:visible}
 #cartbar .in{max-width:1100px;margin:auto;display:flex;align-items:center;gap:12px}
@@ -121,7 +114,7 @@ dialog::backdrop{animation:fadeIn .25s ease}
 #lightDlg img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:16px}
 :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
-@media(max-width:560px){.bar nav a{padding:6px 7px;font-size:.85rem}.grid{grid-template-columns:repeat(2,1fr);gap:10px}.card .body{padding:10px}.gallery{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.bar nav a{padding:6px 7px;font-size:.85rem}.grid{grid-template-columns:repeat(2,1fr);gap:10px}.card .body{padding:10px}}
 </style>
 </head>
 <body>
@@ -177,11 +170,6 @@ dialog::backdrop{animation:fadeIn .25s ease}
 <div class="grid" id="comboList"></div>
 </section>
 
-<section id="gallery">
-<h2>From Aileen's kitchen</h2>
-<p class="sub">Real photos from Aileen's Facebook page.</p>
-<div class="gallery" id="galleryList"></div>
-</section>
 
 <section>
 <h2>Questions?</h2>
@@ -242,7 +230,7 @@ dialog::backdrop{animation:fadeIn .25s ease}
 const WA="15875011927";
 const MAPS_URL="https://www.google.com/maps/search/?api=1&query=11809+41+Street+NW+Edmonton+AB+T5W+2L9";
 function pickupLink(){return `<p style="color:var(--muted);font-size:.92rem;margin:10px 0 0"><a class="maplink" href="${MAPS_URL}" target="_blank" rel="noopener" aria-label="Open pickup address in Google Maps">📍 Pickup only — 11809 41 Street NW, Edmonton, AB T5W 2L9</a></p>`}
-const MENU=window.PRODUCTS.menu.filter(p=>!p.hidden),COMBOS=window.PRODUCTS.combos.filter(p=>!p.hidden),SEASONAL=window.PRODUCTS.seasonal.filter(p=>!p.hidden),GALLERY=window.PRODUCTS.gallery;
+const MENU=window.PRODUCTS.menu.filter(p=>!p.hidden),COMBOS=window.PRODUCTS.combos.filter(p=>!p.hidden),SEASONAL=window.PRODUCTS.seasonal.filter(p=>!p.hidden);
 const MAX_PICTURES=5;
 function picSrc(p){if(!p)return "";return (window.IMG&&IMG[p])||p}
 function picsOf(p){return (p.pictures||(p.img?[p.img]:[])).slice(0,MAX_PICTURES)}
@@ -360,7 +348,6 @@ $("#comboList").innerHTML=COMBOS.map(productCard).join("");
 $("#seasonalList").innerHTML=SEASONAL.map(s=>`<article class="card">${img(s,s.name)}
  <div class="body"><h3 onclick="openProduct('${s.id}')">${esc(s.name)}</h3><p class="desc">${esc(s.desc||"")}</p><div class="price">${esc(s.price||"")}</div>
  <div class="askrow" style="margin-top:0"><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent("Hi Aileen! Is "+s.name+" available? I'd like to order.")}">💬 Ask on WhatsApp</a><a class="btn sms" href="sms:+${WA}?&body=${encodeURIComponent("Hi Aileen! Is "+s.name+" available? I'd like to order.")}">✉️ Ask by SMS</a></div></div></article>`).join("");
-$("#galleryList").innerHTML=GALLERY.map((g,i)=>`<figure tabindex="0" role="button" aria-label="View photo: ${esc(g.caption)}" onclick="openLight(${i})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLight(${i})}"><img src="${picSrc(picsOf(g)[0])}" alt="${esc(g.caption)}" loading="lazy"><figcaption>${esc(g.caption)}</figcaption></figure>`).join("");
 // --- Product detail sheet + lightbox ---
 let detailQty=1,detailProduct=null,detailReady=null;
 function galleryHtml(pics,name){
@@ -418,7 +405,6 @@ window.openLightSrc=i=>{
  const name=detailProduct?detailProduct.name:(detailReady?detailReady.name:"");
  if(pics[i])showLight(picSrc(pics[i]),name);
 };
-window.openLight=i=>{const g=GALLERY[i];showLight(picSrc(picsOf(g)[0]),g.caption)};
 function showLight(src,cap){$("#lightImg").src=src;$("#lightImg").alt=cap;$("#lightCap").textContent=cap;const d=$("#lightDlg");if(!d.open)d.showModal();$("#closeLight").focus()}
 $("#closeProduct").onclick=()=>$("#productDlg").close();
 $("#closeLight").onclick=()=>$("#lightDlg").close();
