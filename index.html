@@ -14,21 +14,24 @@
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--cream);line-height:1.5}
 a{color:var(--gold)}img{max-width:100%;display:block}
-header{position:sticky;top:0;z-index:20;background:rgba(16,12,8,.96);border-bottom:1px solid var(--line)}
-.bar{max-width:1100px;margin:auto;display:flex;align-items:center;gap:12px;padding:8px 16px}
-.bar img{width:52px;height:52px;object-fit:cover;border-radius:50%;border:2px solid var(--gold)}
-.bar .name{font-family:Georgia,serif;font-size:1.25rem;color:var(--gold);line-height:1.1}
-.bar .tag{font-size:.78rem;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
-.bar nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
-.bar nav a{color:var(--cream);text-decoration:none;font-weight:600;padding:8px 10px;border-radius:999px;font-size:.92rem}
+header{position:sticky;top:0;z-index:20;background:rgba(16,12,8,.97);border-bottom:1px solid var(--line)}
+.bar{max-width:1100px;margin:auto;display:flex;align-items:center;flex-wrap:wrap;gap:4px 14px;padding:8px 14px 6px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.bar img{width:44px;height:44px;flex:0 0 44px;object-fit:cover;border-radius:50%;border:2px solid var(--gold)}
+.bar .name{font-family:Georgia,serif;font-size:1.18rem;color:var(--gold);line-height:1.15;white-space:nowrap}
+.bar .tag{font-size:.68rem;color:var(--muted);letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
+.bar nav{margin-left:auto;display:flex;gap:2px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.bar nav::-webkit-scrollbar{display:none}
+.bar nav a{color:var(--cream);text-decoration:none;font-weight:600;padding:7px 10px;border-radius:999px;font-size:.9rem;white-space:nowrap}
 .bar nav a{transition:background .2s ease,transform .15s ease}.bar nav a:hover{background:var(--panel2)}.bar nav a:active{transform:scale(.96)}
-.hero{position:relative;text-align:center;padding:0 0 8px}
-.hero .cover{width:100%;max-height:430px;object-fit:cover;object-position:center 42%}
-.hero .card{max-width:820px;margin:-64px auto 0;position:relative;background:rgba(24,18,11,.97);border:1px solid var(--line);border-radius:20px;padding:22px 20px 18px;box-shadow:0 18px 40px rgba(0,0,0,.5);width:calc(100% - 32px)}
-.hero h1{font-family:Georgia,serif;color:var(--gold);margin:0 0 4px;font-size:clamp(1.9rem,5vw,3rem)}
-.hero p{margin:6px 0;color:var(--muted)}
-.badges{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:14px 0 4px}
-.badge{border:1px solid var(--gold2);color:var(--cream);border-radius:999px;padding:6px 12px;font-size:.9rem;font-weight:600;background:#2b2010}
+.hero{text-align:center;padding:0 0 4px}
+.hero .cover{width:100%;height:auto;aspect-ratio:1702/630;object-fit:contain;background:#171008}
+.hero .card{max-width:820px;margin:14px auto 0;background:rgba(24,18,11,.97);border:1px solid var(--line);border-radius:20px;padding:18px 18px 16px;box-shadow:0 14px 32px rgba(0,0,0,.45);width:calc(100% - 28px)}
+.hero h1{font-family:Georgia,serif;color:var(--gold);margin:0 0 6px;font-size:clamp(1.65rem,6vw,2.7rem);line-height:1.15}
+.hero p{margin:5px 0;color:var(--muted)}
+.hero .addr{font-size:.88rem;margin-top:10px}
+.badges{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin:12px 0 2px}
+.badge{border:1px solid var(--gold2);color:var(--cream);border-radius:999px;padding:6px 11px;font-size:.86rem;font-weight:600;background:#2b2010;white-space:nowrap}
 .badge b{color:var(--gold)}
 a.badge{text-decoration:none;transition:transform .18s ease,background .2s ease,border-color .2s ease}
 a.badge:hover{background:#3a2c14;border-color:var(--gold);transform:translateY(-1px)}
@@ -114,27 +117,36 @@ dialog::backdrop{animation:fadeIn .25s ease}
 #lightDlg img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:16px}
 :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
-@media(max-width:560px){.bar nav a{padding:6px 7px;font-size:.85rem}.grid{grid-template-columns:repeat(2,1fr);gap:10px}.card .body{padding:10px}}
+section{scroll-margin-top:112px}
+@media(max-width:700px){
+ .bar{padding:7px 12px 5px}
+ .bar nav{order:3;flex-basis:100%;margin-left:0;justify-content:flex-start}
+ .bar nav a{padding:6px 9px;font-size:.88rem}
+ section{scroll-margin-top:104px}
+}
+@media(max-width:380px){.bar .tag{display:none}.bar .name{font-size:1.08rem}}
+@media(max-width:560px){.grid{grid-template-columns:repeat(2,1fr);gap:10px}.card .body{padding:10px}.badge{font-size:.82rem;padding:6px 9px}}
 </style>
 </head>
 <body>
 <header><div class="bar">
-<img id="logoImg" alt="Aileen's Kakanin logo">
-<div><div class="name">Aileen's Kakanin</div><div class="tag">House of Homemade Kakanin</div></div>
-<nav><a href="#ready">Ready Today</a><a href="#menu">Menu</a><a href="#combos">Combos</a><a href="#order">How to Order</a></nav>
+<div class="brand"><img id="logoImg" alt="Aileen's Kakanin logo">
+<div><div class="name">Aileen's Kakanin</div><div class="tag">House of Homemade Kakanin</div></div></div>
+<nav aria-label="Site sections"><a href="#ready">Ready Today</a><a href="#menu">Menu</a><a href="#combos">Combos</a><a href="#order">How to Order</a></nav>
 </div></header>
 
 <div class="hero">
-<img class="cover" id="coverImg" alt="Aileen's Kakanin bilao platters of homemade Filipino rice cakes">
+<img class="cover" id="coverImg" alt="Aileen's Kakanin logo surrounded by bilao platters of homemade Filipino rice cakes">
 <div class="card">
 <h1>Homemade kakanin, made fresh for you</h1>
-<p>Filipino rice cakes &amp; sweets from <a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=11809+41+Street+NW+Edmonton+AB+T5W+2L9" target="_blank" rel="noopener" aria-label="Open pickup address in Google Maps">📍 11809 41 Street NW, Edmonton, AB T5W 2L9 (Beverly, near Yang Ming)</a>.</p>
+<p>Filipino rice cakes &amp; sweets in Beverly, Edmonton.</p>
 <p><strong style="color:var(--gold)">Pre-order today, pick up tomorrow.</strong> Sometimes extra items are ready the same day — check Ready Today below.</p>
 <div class="badges">
-<a class="badge" href="https://www.google.com/maps/search/?api=1&amp;query=11809+41+Street+NW+Edmonton+AB+T5W+2L9" target="_blank" rel="noopener" aria-label="Open pickup address in Google Maps">📍 <b>Pickup only</b> · 11809 41 Street NW, Edmonton</a>
-<span class="badge">💵 <b>Cash or Interac e-Transfer</b></span>
+<a class="badge" href="https://www.google.com/maps/search/?api=1&amp;query=11809+41+Street+NW+Edmonton+AB+T5W+2L9" target="_blank" rel="noopener" aria-label="Open pickup address in Google Maps">📍 <b>Pickup only</b> · Beverly</a>
+<span class="badge">💵 <b>Cash or Interac</b></span>
 <span class="badge">📅 <b>Next-day</b> pre-orders</span>
 </div>
+<p class="addr"><a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=11809+41+Street+NW+Edmonton+AB+T5W+2L9" target="_blank" rel="noopener" aria-label="Open pickup address in Google Maps">11809 41 Street NW, Edmonton, AB T5W 2L9</a> · near Yang Ming</p>
 </div></div>
 
 <main>
