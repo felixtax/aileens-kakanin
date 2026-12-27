@@ -61,7 +61,7 @@ select,input,textarea{width:100%;padding:11px 12px;border-radius:10px;border:1px
 .btn{transition:transform .18s ease,background .2s ease,box-shadow .2s ease}
 .btn:hover{background:#f2c66a;transform:translateY(-1px)}
 .btn:active{transform:scale(.97)}
-.btn.wa:hover{background:#3be07a}.btn.ghost:hover{background:var(--panel2)}.btn.wa{background:#25d366;color:#062b16}.btn.ghost{background:transparent;color:var(--gold);border:1px solid var(--gold2)}
+.btn.wa:hover{background:#3be07a}.btn.sms{background:#3a7bd5;color:#fff}.btn.sms:hover{background:#4a8be5}.askrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.askrow .btn{flex:1;min-width:150px}.btn.ghost:hover{background:var(--panel2)}.btn.wa{background:#25d366;color:#062b16}.btn.ghost{background:transparent;color:var(--gold);border:1px solid var(--gold2)}
 .btn:disabled{opacity:.5;cursor:not-allowed}
 .price{color:var(--gold);font-weight:800}
 .empty{background:var(--panel);border:1px dashed var(--gold2);border-radius:16px;padding:20px;text-align:center;color:var(--muted)}
@@ -181,7 +181,8 @@ dialog::backdrop{animation:fadeIn .25s ease}
 <h2>Questions?</h2>
 <p class="sub">Message or call Aileen at <a href="tel:+15875011927">587-501-1927</a>, or find her on <a href="https://www.facebook.com/profile.php?id=61578343631866" target="_blank" rel="noopener">Facebook</a>.</p>
 <div class="row" style="max-width:520px">
-<a class="btn wa" href="https://wa.me/15875011927?text=Hi%20Aileen!%20I%20have%20a%20question%20about%20ordering%20kakanin." target="_blank" rel="noopener">Message on WhatsApp</a>
+<a class="btn wa" href="https://wa.me/15875011927?text=Hi%20Aileen!%20I%20have%20a%20question%20about%20ordering%20kakanin." target="_blank" rel="noopener">💬 Ask on WhatsApp</a>
+<a class="btn sms" href="sms:+15875011927?&body=Hi%20Aileen!%20I%20have%20a%20question%20about%20ordering%20kakanin.">✉️ Ask by SMS</a>
 <a class="btn ghost" href="tel:+15875011927">Call 587-501-1927</a>
 </div>
 </section>
@@ -191,7 +192,6 @@ dialog::backdrop{animation:fadeIn .25s ease}
 <img id="logoImg2" alt="Aileen's Kakanin logo">
 <div><strong style="color:var(--gold)">Aileen's Kakanin</strong> · House of Homemade Kakanin</div>
 <div>Pickup only · Beverly area, Edmonton (near Yang Ming) · Cash or Interac e-Transfer</div>
-<div style="margin-top:8px;font-size:.85rem"><a href="admin.html">Picture editor</a></div>
 <div><a href="https://wa.me/15875011927" target="_blank" rel="noopener">WhatsApp 587-501-1927</a> · <a href="https://www.facebook.com/profile.php?id=61578343631866" target="_blank" rel="noopener">Facebook</a></div>
 </footer>
 
@@ -241,6 +241,10 @@ const $=s=>document.querySelector(s);
 const money=n=>"$"+n.toFixed(2).replace(/\.00$/,"");
 let cart=[]; // {key,name,variant,price,qty,ready}
 function esc(t){return String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function askLinks(name){
+ const q=name?`Hi Aileen! I have a question about ${name}. Is it available, and how do I order?`:"Hi Aileen! I have a question about ordering kakanin.";
+ return `<div class="askrow"><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent(q)}">💬 Ask on WhatsApp</a><a class="btn sms" href="sms:+${WA}?&body=${encodeURIComponent(q)}">✉️ Ask by SMS</a></div>`;
+}
 function img(p,alt){
  const pics=picsOf(p);
  return `<button type="button" class="ph" onclick="openProduct('${p.id}')" aria-label="View ${esc(alt)} photos and details"><img src="${picSrc(pics[0])}" alt="${esc(alt)}" loading="lazy">${pics.length>1?`<span class="count">📷 ${pics.length}</span>`:""}</button>`;
@@ -333,7 +337,7 @@ $("#menuList").innerHTML=MENU.map(productCard).join("");
 $("#comboList").innerHTML=COMBOS.map(productCard).join("");
 $("#seasonalList").innerHTML=SEASONAL.map(s=>`<article class="card">${img(s,s.name)}
  <div class="body"><h3 onclick="openProduct('${s.id}')">${esc(s.name)}</h3><p class="desc">${esc(s.desc||"")}</p><div class="price">${esc(s.price||"")}</div>
- <a class="btn ghost" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent("Hi Aileen! Is "+s.name+" available? I'd like to order.")}">Ask on WhatsApp</a></div></article>`).join("");
+ <div class="askrow" style="margin-top:0"><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent("Hi Aileen! Is "+s.name+" available? I'd like to order.")}">💬 Ask on WhatsApp</a><a class="btn sms" href="sms:+${WA}?&body=${encodeURIComponent("Hi Aileen! Is "+s.name+" available? I'd like to order.")}">✉️ Ask by SMS</a></div></div></article>`).join("");
 $("#galleryList").innerHTML=GALLERY.map((g,i)=>`<figure tabindex="0" role="button" aria-label="View photo: ${esc(g.caption)}" onclick="openLight(${i})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLight(${i})}"><img src="${picSrc(picsOf(g)[0])}" alt="${esc(g.caption)}" loading="lazy"><figcaption>${esc(g.caption)}</figcaption></figure>`).join("");
 // --- Product detail sheet + lightbox ---
 let detailQty=1,detailProduct=null,detailReady=null;
@@ -361,9 +365,9 @@ window.openProduct=id=>{
  ${orderable?`<label>Size / pack<select id="dv">${p.variants.map((v,i)=>`<option value="${i}">${esc(v[0])} — ${money(v[1])}</option>`).join("")}</select></label>
  <div class="row" style="margin-top:10px"><div class="qty"><button type="button" aria-label="Decrease quantity" onclick="stepDetailQty(-1)">−</button><output id="dq">1</output><button type="button" aria-label="Increase quantity" onclick="stepDetailQty(1)">+</button></div>
  <button class="btn" style="flex:2" onclick="addDetailToCart()">Add to order</button></div>
- <p style="color:var(--muted);font-size:.92rem">Pre-order today, pick up tomorrow · Cash or Interac e-Transfer</p>`
+ <p style="color:var(--muted);font-size:.92rem">Pre-order today, pick up tomorrow · Cash or Interac e-Transfer</p>${askLinks(p.name)}`
  :`<div class="price" style="font-size:1.15rem;margin-bottom:12px">${esc(p.price||"")}</div>
- <a class="btn wa" style="width:100%" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent("Hi Aileen! Is "+p.name+" available? I'd like to order.")}">Ask on WhatsApp</a>`}`);
+ ${askLinks(p.name)}`}`);
 };
 window.openReady=idx=>{
  const i=(window._readyItems||[])[idx];if(!i)return;
@@ -374,7 +378,7 @@ window.openReady=idx=>{
  <p style="color:var(--muted);margin:0 0 12px">${esc(i.details||"")}</p>
  <div><span class="price" style="font-size:1.15rem">${money(+i.price)}</span> · <span class="left">${i.quantity} left today</span></div>
  ${i.pickupNote?`<p style="color:var(--muted)">${esc(i.pickupNote)}</p>`:""}
- <button class="btn" style="width:100%;margin-top:12px" onclick="addReadyDetail()">Add to order — pickup today</button>`);
+ <button class="btn" style="width:100%;margin-top:12px" onclick="addReadyDetail()">Add to order — pickup today</button>${askLinks(i.name)}`);
 };
 window.stepDetailQty=d=>{detailQty=Math.max(1,Math.min(99,detailQty+d));$("#dq").textContent=detailQty};
 window.addDetailToCart=()=>{
