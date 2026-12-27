@@ -7,8 +7,11 @@ No Cloudflare, no card payment, no backend.
 Live site: https://felixtax.github.io/aileens-kakanin/
 
 ## Files
-- `index.html` — the whole site (menu, combos, seasonal, cart, WhatsApp checkout).
-  Menu/combo prices live in the `MENU`, `COMBOS` and `SEASONAL` arrays in the script at the bottom.
+- `index.html` — the site (square clickable pictures, product detail sheet with
+  swipeable photo gallery, cart, WhatsApp checkout, smooth tap animations).
+- `products.js` — menu/combo/seasonal data: names, descriptions, prices and
+  `pictures` (up to 5 per product, main picture first).
+- `admin.html` — picture editor (see "Edit pictures" below).
 - `ready-today.json` — Ready Today items (see below).
 - `images.js` — Aileen's Facebook photos (used with her permission), optimized and embedded
   as data URIs because GitHub snapshot pushes are text-only. To swap in a better photo,
@@ -36,8 +39,29 @@ Example with items:
 - `image` can be a data URI or a file path; leave `""` for no photo.
 - Commit the change to `main`; GitHub Pages updates in about a minute.
 
+## Edit pictures (up to 5 per product)
+Every product, combo and seasonal item has a `pictures` list in `products.js`
+(max 5, main picture first; entries are `images.js` keys, file paths, or data URIs).
+Customers tap a square picture to open the product sheet and swipe through its pictures.
+
+Easiest way — the picture editor:
+1. Open `admin.html` on the live site (https://felixtax.github.io/aileens-kakanin/admin.html).
+2. Pick a product, add pictures from the phone (auto-resized), remove, or reorder
+   with ← → so the best photo is #1 (Main). Max 5 is enforced; preview is square,
+   exactly how customers see it.
+3. Tap **Download updated products.js** and send that file to Pablo/Muse, who commits
+   it to `main`. Edits do NOT go live until that file is published — there is no
+   backend/Cloudflare, and no password is stored in this repo.
+
+Direct way: edit the `pictures` arrays in `products.js` (add an `images.js` key,
+a relative path like `images/biko.jpg`, or a data URI), keep ≤5 per product,
+main first, and commit to `main`.
+
+Ready Today pictures: in `ready-today.json`, use `"images": ["...", "..."]`
+(up to 5, main first; data URI or path) or the older single `"image"` field.
+
 ## Update prices / menu
-Edit the `MENU` / `COMBOS` / `SEASONAL` arrays in `index.html` and commit to `main`.
+Edit `products.js` (`menu` / `combos` / `seasonal` arrays) and commit to `main`.
 
 ## Notes / to confirm with Aileen
 - Prices were read from her Facebook menu boards; final price check with Aileen still pending.
@@ -46,4 +70,5 @@ Edit the `MENU` / `COMBOS` / `SEASONAL` arrays in `index.html` and commit to `ma
   1702px, menu/combo boards 848px, product photos up to 2048px), cropped per product and
   optimized to WebP in `images.js` (~1.3 MB total).
 - Exact pickup address is intentionally NOT published; Aileen shares it when she confirms an order.
-- The admin page (orders inbox, Ready Today editing) lives in the Muse draft, not in this repo.
+- Orders inbox / live Ready Today editing lives in the Muse draft, not in this repo.
+  `admin.html` here is only a local picture editor that exports `products.js` for publishing.
