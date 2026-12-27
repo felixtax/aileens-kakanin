@@ -1,14 +1,14 @@
 # Aileen's Kakanin — ordering site
 
 Static GitHub Pages site for Aileen's Kakanin (House of Homemade Kakanin), Beverly, Edmonton.
-Pickup only · Cash or Interac e-Transfer · Orders via WhatsApp 587-501-1927.
+Pickup only · Cash or Interac e-Transfer · Orders via WhatsApp or SMS 587-501-1927.
 No Cloudflare, no card payment, no backend.
 
 Live site: https://felixtax.github.io/aileens-kakanin/
 
 ## Files
 - `index.html` — the site (square clickable pictures, product detail sheet with
-  swipeable photo gallery, cart, WhatsApp checkout, smooth tap animations).
+  swipeable photo gallery, cart, WhatsApp/SMS checkout, smooth tap animations).
 - `products.js` — menu/combo/seasonal data: names, descriptions, prices and
   `pictures` (up to 5 per product, main picture first).
 - `admin.html` — admin editor: name, details, prices/sizes, hide/show,
@@ -80,7 +80,7 @@ and commit to `main`. Or use `admin.html` above.
 - Photos are the high-resolution copies from Aileen's Facebook page (logo 1913px, cover
   1702px, menu/combo boards 848px, product photos up to 2048px), cropped per product and
   optimized to WebP in `images.js` (~1.3 MB total).
-- Exact pickup address is intentionally NOT published; Aileen shares it when she confirms an order.
+- Pickup address (11809 41 Street NW, Edmonton, AB T5W 2L9) is published on the site at Pablo's direction and linked to Google Maps.
 - Orders inbox / live Ready Today editing lives in the Muse draft, not in this repo.
   `admin.html` here is a local editor (products + Ready Today) that exports
   `products.js` / `ready-today.json` for publishing.

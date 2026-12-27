@@ -147,10 +147,10 @@ dialog::backdrop{animation:fadeIn .25s ease}
 <main>
 <section id="order">
 <h2>How ordering works</h2>
-<p class="sub">No card payment and no account needed. You send your order on WhatsApp, Aileen confirms it, and you pay cash or Interac e-Transfer.</p>
+<p class="sub">No card payment and no account needed. You send your order on WhatsApp or by SMS, Aileen confirms it, and you pay cash or Interac e-Transfer.</p>
 <div class="steps">
 <div class="step"><span class="n">1</span><h3>Pick your kakanin</h3><p>Choose sizes and quantities from the menu, combos, or Ready Today.</p></div>
-<div class="step"><span class="n">2</span><h3>Send on WhatsApp</h3><p>Your order, pickup date and time are filled in for you — just tap send.</p></div>
+<div class="step"><span class="n">2</span><h3>Send on WhatsApp or SMS</h3><p>Your order, pickup date and time are filled in for you — choose WhatsApp or SMS and just tap send.</p></div>
 <div class="step"><span class="n">3</span><h3>Aileen confirms</h3><p>Your order is confirmed only when Aileen replies. She'll confirm pickup details and e-Transfer info if you pay by Interac.</p></div>
 <div class="step"><span class="n">4</span><h3>Pick up &amp; enjoy</h3><p><a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=11809+41+Street+NW+Edmonton+AB+T5W+2L9" target="_blank" rel="noopener" aria-label="Open pickup address in Google Maps">📍 Pickup only — 11809 41 Street NW, Edmonton, AB T5W 2L9</a> (Beverly, near Yang Ming). Pay cash or Interac e-Transfer.</p></div>
 </div>
@@ -161,7 +161,7 @@ dialog::backdrop{animation:fadeIn .25s ease}
 <p class="sub">Extra items Aileen has ready for same-day pickup. This changes day to day — when it's empty, pre-order for tomorrow instead.</p>
 <div id="readyList"></div>
 <h3 style="color:var(--gold);font-family:Georgia,serif;margin:24px 0 8px">Sometimes available</h3>
-<p class="sub">Seasonal favourites. Message Aileen on WhatsApp to ask if they're available or to include them in a pre-order.</p>
+<p class="sub">Seasonal favourites. Message Aileen on WhatsApp or by SMS to ask if they're available or to include them in a pre-order.</p>
 <div class="grid" id="seasonalList"></div>
 </section>
 
@@ -220,7 +220,7 @@ dialog::backdrop{animation:fadeIn .25s ease}
 <h2>Your order</h2>
 <div id="cartItems"></div>
 <div class="total"><span>Total</span><span id="cartTotal"></span></div>
-<div class="note"><a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=11809+41+Street+NW+Edmonton+AB+T5W+2L9" target="_blank" rel="noopener" aria-label="Open pickup address in Google Maps">📍 Pickup only — 11809 41 Street NW, Edmonton, AB T5W 2L9</a> (Beverly, near Yang Ming). Pay <strong>cash or Interac e-Transfer</strong> — no card payment. Your order is confirmed only when Aileen replies on WhatsApp.</div>
+<div class="note"><a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=11809+41+Street+NW+Edmonton+AB+T5W+2L9" target="_blank" rel="noopener" aria-label="Open pickup address in Google Maps">📍 Pickup only — 11809 41 Street NW, Edmonton, AB T5W 2L9</a> (Beverly, near Yang Ming). Pay <strong>cash or Interac e-Transfer</strong> — no card payment. Send your order on WhatsApp or by SMS — your order is confirmed only when Aileen replies.</div>
 <form id="checkout">
 <div><label for="cname">Your name *</label><input id="cname" required autocomplete="name" placeholder="e.g. Maria Santos"></div>
 <div><label for="cphone">Your phone *</label><input id="cphone" required type="tel" autocomplete="tel" placeholder="e.g. 780-555-0123"></div>
@@ -230,7 +230,7 @@ dialog::backdrop{animation:fadeIn .25s ease}
 </div>
 <p id="dateHint" style="margin:0;color:var(--muted);font-size:.92rem"></p>
 <div><label for="cnotes">Notes (optional)</label><textarea id="cnotes" rows="2" placeholder="Anything Aileen should know?"></textarea></div>
-<button class="btn wa" type="submit" style="width:100%">Send order on WhatsApp</button>
+<div class="askrow" style="margin-top:0"><button class="btn wa" type="submit" data-channel="whatsapp">💬 Send order on WhatsApp</button><button class="btn sms" type="submit" data-channel="sms">✉️ Send order by SMS</button></div>
 <button class="btn ghost" type="button" id="closeCart" style="width:100%">Keep browsing</button>
 </form>
 </div></dialog>
@@ -309,20 +309,33 @@ function renderCart(){
 window.removeItem=i=>{cart.splice(i,1);renderCart();if(!cart.length)$("#cartDlg").close()};
 $("#openCart").onclick=()=>{renderCart();$("#cartDlg").showModal()};
 $("#closeCart").onclick=()=>$("#cartDlg").close();
-$("#checkout").onsubmit=e=>{
- e.preventDefault();
- if(!cart.length)return;
+function orderText(){
  const{total}=cartTotals();
  const lines=["Hi Aileen! I'd like to order from Aileen's Kakanin:",""];
  cart.forEach(c=>lines.push(`• ${c.name} (${c.variant}) x${c.qty} — ${money(c.price*c.qty)}${c.ready?" [Ready Today]":""}`));
- lines.push("",`Total: ${money(total)}`,"",
+ lines.push("",`Total: ${money(total)} CAD`,"",
   `Name: ${$("#cname").value.trim()}`,
   `Phone: ${$("#cphone").value.trim()}`,
-  `Pickup: ${$("#cdate").value} at ${$("#ctime").value} (11809 41 Street NW, Edmonton, AB T5W 2L9)`,
+  `Pickup: ${$("#cdate").value} at ${$("#ctime").value}`,
+  "Pickup address: 11809 41 Street NW, Edmonton, AB T5W 2L9",
   "Payment: Cash / Interac e-Transfer (please confirm)");
  const notes=$("#cnotes").value.trim();if(notes)lines.push(`Notes: ${notes}`);
  lines.push("","Please confirm my order. Thank you!");
- window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(lines.join("\n")),"_blank");
+ return lines.join("\n");
+}
+function orderLinks(text){
+ const enc=encodeURIComponent(text);
+ return {whatsapp:"https://wa.me/"+WA+"?text="+enc,sms:"sms:+"+WA+"?&body="+enc};
+}
+$("#checkout").onsubmit=e=>{
+ e.preventDefault();
+ if(!cart.length)return;
+ const dateEl=$("#cdate");
+ if(dateEl.min&&dateEl.value<dateEl.min){dateEl.setCustomValidity("Please choose "+dateEl.min+" or later.");dateEl.reportValidity();dateEl.setCustomValidity("");return}
+ const channel=(e.submitter&&e.submitter.dataset.channel)||"whatsapp";
+ const links=orderLinks(orderText());
+ if(channel==="sms")window.location.href=links.sms;
+ else window.open(links.whatsapp,"_blank");
 };
 // Ready Today from ready-today.json (edit that file to update)
 fetch("ready-today.json",{cache:"no-store"}).then(r=>r.json()).then(items=>{
