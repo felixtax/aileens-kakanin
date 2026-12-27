@@ -1,8 +1,10 @@
 // Aileen's Kakanin product data.
-// pictures: up to 5 pictures per product, main picture first.
-// Each entry is a key in images.js (window.IMG), a relative file path,
-// or a data URI (pictures added with admin.html are stored as data URIs).
-// Edit pictures with admin.html, then publish the exported products.js.
+// Edit name/details/prices/sizes/pictures (max 5, main first) and hide/show
+// with admin.html, then publish the exported products.js.
+// pictures entries are keys in images.js (window.IMG), relative file paths,
+// or data URIs (pictures added with admin.html are stored as data URIs).
+// variants are [size label, price CAD]; seasonal items use a price text.
+// hidden:true hides a product from the site.
 window.PRODUCTS = {
 menu: [
 {id:"biko",name:"Biko with Langka",pictures:["biko","menu1","cassavaGroup","cover"],desc:"Sweet sticky rice cake with jackfruit, topped with latik.",variants:[["Medium",35],["Large",55]]},

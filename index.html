@@ -233,7 +233,7 @@ dialog::backdrop{animation:fadeIn .25s ease}
 <script>
 "use strict";
 const WA="15875011927";
-const MENU=window.PRODUCTS.menu,COMBOS=window.PRODUCTS.combos,SEASONAL=window.PRODUCTS.seasonal,GALLERY=window.PRODUCTS.gallery;
+const MENU=window.PRODUCTS.menu.filter(p=>!p.hidden),COMBOS=window.PRODUCTS.combos.filter(p=>!p.hidden),SEASONAL=window.PRODUCTS.seasonal.filter(p=>!p.hidden),GALLERY=window.PRODUCTS.gallery;
 const MAX_PICTURES=5;
 function picSrc(p){if(!p)return "";return (window.IMG&&IMG[p])||p}
 function picsOf(p){return (p.pictures||(p.img?[p.img]:[])).slice(0,MAX_PICTURES)}
@@ -246,9 +246,9 @@ function img(p,alt){
  return `<button type="button" class="ph" onclick="openProduct('${p.id}')" aria-label="View ${esc(alt)} photos and details"><img src="${picSrc(pics[0])}" alt="${esc(alt)}" loading="lazy">${pics.length>1?`<span class="count">📷 ${pics.length}</span>`:""}</button>`;
 }
 function productCard(p){
- const opts=p.variants.map((v,i)=>`<option value="${i}">${v[0]} — ${money(v[1])}</option>`).join("");
+ const opts=p.variants.map((v,i)=>`<option value="${i}">${esc(v[0])} — ${money(+v[1])}</option>`).join("");
  return `<article class="card">${img(p,p.name)}
- <div class="body"><h3 onclick="openProduct('${p.id}')">${p.name}</h3><p class="desc">${p.desc}</p>
+ <div class="body"><h3 onclick="openProduct('${p.id}')">${esc(p.name)}</h3><p class="desc">${esc(p.desc||"")}</p>
  <label>Size / pack<select id="v-${p.id}">${opts}</select></label>
  <div class="row"><div class="qty"><button type="button" aria-label="Decrease quantity" onclick="stepQty('${p.id}',-1)">−</button><output id="q-${p.id}">1</output><button type="button" aria-label="Increase quantity" onclick="stepQty('${p.id}',1)">+</button></div></div>
  <button class="btn" onclick="addToCart('${p.id}')">Add to order</button></div></article>`;
@@ -332,7 +332,7 @@ $("#logoImg").src=IMG.logo;$("#logoImg2").src=IMG.logo;$("#coverImg").src=IMG.co
 $("#menuList").innerHTML=MENU.map(productCard).join("");
 $("#comboList").innerHTML=COMBOS.map(productCard).join("");
 $("#seasonalList").innerHTML=SEASONAL.map(s=>`<article class="card">${img(s,s.name)}
- <div class="body"><h3 onclick="openProduct('${s.id}')">${s.name}</h3><p class="desc">${s.desc}</p><div class="price">${s.price}</div>
+ <div class="body"><h3 onclick="openProduct('${s.id}')">${esc(s.name)}</h3><p class="desc">${esc(s.desc||"")}</p><div class="price">${esc(s.price||"")}</div>
  <a class="btn ghost" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent("Hi Aileen! Is "+s.name+" available? I'd like to order.")}">Ask on WhatsApp</a></div></article>`).join("");
 $("#galleryList").innerHTML=GALLERY.map((g,i)=>`<figure tabindex="0" role="button" aria-label="View photo: ${esc(g.caption)}" onclick="openLight(${i})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLight(${i})}"><img src="${picSrc(picsOf(g)[0])}" alt="${esc(g.caption)}" loading="lazy"><figcaption>${esc(g.caption)}</figcaption></figure>`).join("");
 // --- Product detail sheet + lightbox ---

@@ -4,63 +4,137 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Picture Editor — Aileen's Kakanin</title>
+<title>Admin Editor — Aileen's Kakanin</title>
 <style>
-:root{--bg:#14100b;--panel:#211a12;--panel2:#2a2116;--gold:#e8b64c;--gold2:#c98f2b;--cream:#fff6e5;--muted:#d8c7a8;--line:#453723}
+:root{--bg:#14100b;--panel:#211a12;--panel2:#2a2116;--gold:#e8b64c;--gold2:#c98f2b;--cream:#fff6e5;--muted:#d8c7a8;--line:#453723;--bad:#ff8a7a}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--cream);line-height:1.5}
-main{max-width:860px;margin:auto;padding:20px 16px 80px}
+main{max-width:860px;margin:auto;padding:20px 16px 90px}
 h1{font-family:Georgia,serif;color:var(--gold);margin:0 0 4px}
+h2{font-family:Georgia,serif;color:var(--gold);margin:26px 0 8px}
 .sub{color:var(--muted)}
 .note{background:#2b2010;border:1px solid var(--gold2);border-radius:12px;padding:14px;margin:16px 0}
-label{font-size:.88rem;color:var(--muted);font-weight:700;display:block;margin-bottom:6px}
-select{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#171209;color:var(--cream);font-size:1rem}
-.pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:16px 0}
-.pic{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:transform .25s ease,border-color .25s ease}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin:14px 0;animation:fadeUp .35s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+label{font-size:.92rem;color:var(--muted);font-weight:700;display:block;margin:14px 0 6px}
+input[type=text],input[type=number],textarea,select{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#171209;color:var(--cream);font-size:1rem;font-family:inherit;transition:border-color .2s ease,box-shadow .2s ease}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(232,182,76,.25)}
+input.err,textarea.err{border-color:var(--bad);box-shadow:0 0 0 3px rgba(255,138,122,.25)}
+textarea{min-height:84px;resize:vertical}
+.check{display:flex;align-items:center;gap:10px;margin:16px 0;font-weight:700;color:var(--cream);cursor:pointer}
+.check input{width:22px;height:22px;accent-color:var(--gold)}
+.tabs{display:flex;gap:8px;margin:18px 0 4px}
+.tabs button{flex:1;padding:13px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--muted);font-weight:800;font-size:1rem;cursor:pointer;transition:all .25s ease}
+.tabs button.on{background:var(--gold);color:#1c1408;border-color:var(--gold)}
+.tabs button:active{transform:scale(.97)}
+.variant{display:grid;grid-template-columns:1fr 130px auto;gap:8px;align-items:end;margin:10px 0;animation:fadeUp .3s ease both}
+.variant label{margin:0 0 4px;font-size:.82rem}
+@media(max-width:560px){.variant{grid-template-columns:1fr 110px}.variant .rm{grid-column:1/-1}}
+.pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:12px 0}
+.pic{background:var(--panel2);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:transform .25s ease,border-color .25s ease;animation:fadeUp .3s ease both}
 .pic:hover{transform:translateY(-2px);border-color:var(--gold2)}
 .pic img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block}
 .pic .tag{padding:8px 10px 0;font-weight:800;color:var(--gold);font-size:.88rem}
-.pic .btns{display:flex;gap:6px;padding:8px}
-.pic button{flex:1;padding:9px 4px;border-radius:9px;border:1px solid var(--line);background:var(--panel2);color:var(--cream);font-weight:700;cursor:pointer;transition:transform .15s ease,background .2s ease}
-.pic button:hover{background:#3a2d1b}.pic button:active{transform:scale(.94)}
+.pic .btns{display:flex;flex-direction:column;gap:6px;padding:8px}
+.pic button,.smallbtn{padding:9px 10px;border-radius:9px;border:1px solid var(--line);background:var(--panel);color:var(--cream);font-weight:700;cursor:pointer;transition:transform .15s ease,background .2s ease;font-size:.92rem}
+.pic button:hover,.smallbtn:hover{background:#3a2d1b}.pic button:active,.smallbtn:active{transform:scale(.95)}
+.pic button:disabled{opacity:.4;cursor:not-allowed}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--gold);color:#1c1408;border:0;border-radius:12px;padding:13px 18px;font-weight:800;font-size:1rem;cursor:pointer;min-height:48px;transition:transform .18s ease,background .2s ease;text-decoration:none}
 .btn:hover{background:#f2c66a;transform:translateY(-1px)}.btn:active{transform:scale(.97)}
 .btn.ghost{background:transparent;color:var(--gold);border:1px solid var(--gold2)}
-.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.btn.danger{background:transparent;color:var(--bad);border:1px solid var(--bad)}
 .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
-.toast{position:fixed;left:50%;transform:translate(-50%,16px);opacity:0;pointer-events:none;bottom:24px;background:var(--gold);color:#1c1408;font-weight:800;padding:10px 16px;border-radius:999px;transition:opacity .3s ease,transform .3s ease;z-index:10}
+.error{color:var(--bad);font-weight:700;min-height:1.4em;margin:10px 0 0}
+.toast{position:fixed;left:50%;transform:translate(-50%,16px);opacity:0;pointer-events:none;bottom:24px;background:var(--gold);color:#1c1408;font-weight:800;padding:10px 16px;border-radius:999px;transition:opacity .3s ease,transform .3s ease;z-index:10;max-width:92vw;text-align:center}
 .toast.show{opacity:1;transform:translate(-50%,0)}
-@media(prefers-reduced-motion:reduce){*{transition-duration:.01ms!important}}
+.hiddenSection{display:none}
+@media(prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;animation-duration:.01ms!important}}
 </style>
 </head>
 <body>
 <main>
-<h1>📷 Picture Editor</h1>
-<p class="sub">Aileen's Kakanin — edit product pictures, up to <strong>5 per product</strong>. First picture is the main one customers see. All pictures show <strong>square</strong> on the site.</p>
+<h1>✏️ Admin Editor</h1>
+<p class="sub">Aileen's Kakanin — change <strong>name, details, prices, sizes and pictures</strong> (up to 5 pictures per product), and edit <strong>Ready Today</strong> items.</p>
 
 <div class="note">
-<strong>How this works:</strong> this page edits on your phone/computer only — nothing changes on the live site yet.
-When you're done, tap <strong>Download updated products.js</strong> and send that file to Pablo (or Muse) to publish it.
-No password is stored here, and no payment or order info is touched.
+<strong>How to publish your changes:</strong>
+<ol style="margin:8px 0 0;padding-left:22px">
+<li>Pick a product below and change the name, details or price.</li>
+<li>Tap <strong>Download updated products.js</strong> (or <strong>Download ready-today.json</strong> for Ready Today).</li>
+<li>Send that file to Pablo (or Muse) to publish it.</li>
+</ol>
+<p style="margin:8px 0 0">Changes go live <strong>after</strong> the downloaded file is published — this page alone cannot change the live site (no backend). Nothing here needs a password.</p>
 </div>
 
-<label for="productSel">Choose a product</label>
+<div class="tabs" role="tablist">
+<button type="button" id="tabProducts" class="on" onclick="showTab('products')">🍰 Products &amp; prices</button>
+<button type="button" id="tabReady" onclick="showTab('ready')">🛍️ Ready Today</button>
+</div>
+
+<section id="sectionProducts">
+<h2>1. Choose a product</h2>
+<label for="productSel">Product</label>
 <select id="productSel"></select>
 
+<div class="card" id="productCard">
+<h2 style="margin-top:0">2. Name &amp; details</h2>
+<label for="fName">Product name</label>
+<input type="text" id="fName" autocomplete="off">
+<label for="fDesc">Details / description (shown under the name)</label>
+<textarea id="fDesc"></textarea>
+<label class="check"><input type="checkbox" id="fShow"> Show this product on the site</label>
+<p class="sub" style="margin:0">Untick to hide it from customers (you can tick it back any time).</p>
+
+<div id="variantBox">
+<h2>3. Sizes &amp; prices (CAD $)</h2>
+<p class="sub">Example: Size “12 pcs”, Price “8”. Add or remove sizes as needed — keep at least one.</p>
+<div id="variantList"></div>
+<button type="button" class="btn ghost" id="addVariantBtn">＋ Add a size / price</button>
+</div>
+<div id="seasonalPriceBox" class="hiddenSection">
+<h2>3. Price shown on site</h2>
+<label for="fPriceText">Price text (example: $10 / 6 pcs)</label>
+<input type="text" id="fPriceText" autocomplete="off">
+<p class="sub">Seasonal items are “ask on WhatsApp”, so the price is shown as text.</p>
+</div>
+
+<h2>4. Pictures (up to 5, square)</h2>
+<p class="sub">First picture is the <strong>★ Main picture</strong> customers see first.</p>
 <div class="pics" id="picList"></div>
 <p class="sub" id="countLine"></p>
-
 <div class="row">
 <label class="btn" for="fileInput" style="margin:0">＋ Add picture from phone</label>
 <input id="fileInput" type="file" accept="image/*" multiple hidden>
-<button class="btn ghost" id="resetBtn" type="button">Undo my changes</button>
+</div>
+<p class="error" id="productError" role="alert"></p>
 </div>
 
+<h2>5. Download &amp; send to publish</h2>
 <div class="row">
 <button class="btn" id="exportBtn" type="button">⬇ Download updated products.js</button>
 <button class="btn ghost" id="copyBtn" type="button">Copy products.js text</button>
+<button class="btn ghost" id="resetBtn" type="button">Undo my changes</button>
 <a class="btn ghost" href="index.html">← Back to site</a>
 </div>
-<p class="sub">Tip: use ← → under a picture to reorder. Move your best photo to position 1 (Main). New pictures are resized automatically so the site stays fast.</p>
+</section>
+
+<section id="sectionReady" class="hiddenSection">
+<h2>Ready Today items</h2>
+<p class="sub">These show in the “Ready Today” section for same-day pickup. Quantity 0 = sold out / hidden. Up to 5 pictures each.</p>
+<div id="readyList"></div>
+<div class="row">
+<button type="button" class="btn ghost" id="addReadyBtn">＋ Add Ready Today item</button>
+</div>
+<p class="error" id="readyError" role="alert"></p>
+<h2>Download &amp; send to publish</h2>
+<div class="row">
+<button class="btn" id="exportReadyBtn" type="button">⬇ Download ready-today.json</button>
+<button class="btn ghost" id="copyReadyBtn" type="button">Copy ready-today.json text</button>
+<button class="btn ghost" id="resetReadyBtn" type="button">Undo Ready Today changes</button>
+<a class="btn ghost" href="index.html">← Back to site</a>
+</div>
+</section>
+
+<p class="sub" style="margin-top:24px">Tip: after downloading, send the file to Pablo on Messenger/WhatsApp and say “publish this”. The site updates about a minute after publishing.</p>
 </main>
 <div class="toast" id="toast"></div>
 
@@ -70,54 +144,135 @@ No password is stored here, and no payment or order info is touched.
 "use strict";
 const MAX=5;
 const $=s=>document.querySelector(s);
-// Deep copy so "Undo" can restore the published data
 const ORIGINAL=JSON.parse(JSON.stringify(window.PRODUCTS));
 let DATA=JSON.parse(JSON.stringify(window.PRODUCTS));
+let READY=[],READY_ORIGINAL=[];
 const GROUPS=[["menu","Menu"],["combos","Combo bilao"],["seasonal","Sometimes available"]];
-function allItems(){return GROUPS.flatMap(([g,label])=>DATA[g].map(p=>({group:g,label,p})))}
 function picSrc(p){return (window.IMG&&IMG[p])||p}
 function esc(t){return String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 let toastTimer;
-function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),2400)}
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),2600)}
 
+window.showTab=which=>{
+ $("#sectionProducts").classList.toggle("hiddenSection",which!=="products");
+ $("#sectionReady").classList.toggle("hiddenSection",which!=="ready");
+ $("#tabProducts").classList.toggle("on",which==="products");
+ $("#tabReady").classList.toggle("on",which==="ready");
+ window.scrollTo({top:0,behavior:"smooth"});
+};
+
+/* ---------- validation (pure, also used before export) ---------- */
+function validateProducts(data){
+ for(const [g] of GROUPS){
+  for(const p of data[g]||[]){
+   if(!String(p.name||"").trim())return `A product in ${g} has an empty name. Please add a name.`;
+   if((p.pictures||[]).length>MAX)return `${p.name} has more than 5 pictures.`;
+   if(Array.isArray(p.variants)){
+    if(!p.variants.length)return `${p.name} needs at least one size / price.`;
+    for(const v of p.variants){
+     if(!String(v[0]||"").trim())return `${p.name}: a size name is empty (example: 12 pcs).`;
+     const price=Number(v[1]);
+     if(v[1]===""||v[1]==null||!isFinite(price)||price<0)return `${p.name} (${v[0]}): price must be a number, 0 or more.`;
+    }
+   }else if(!String(p.price||"").trim()){
+    return `${p.name}: price text is empty (example: $10 / 6 pcs).`;
+   }
+  }
+ }
+ return "";
+}
+function validateReady(items){
+ for(const i of items){
+  if(!String(i.name||"").trim())return "A Ready Today item has an empty name.";
+  const price=Number(i.price);
+  if(i.price===""||i.price==null||!isFinite(price)||price<0)return `${i.name}: price must be a number, 0 or more.`;
+  const q=Number(i.quantity);
+  if(!Number.isInteger(q)||q<0)return `${i.name}: quantity left must be a whole number, 0 or more.`;
+  if((i.images||[]).length>MAX)return `${i.name} has more than 5 pictures.`;
+ }
+ return "";
+}
+
+/* ---------- products ---------- */
 function buildSelect(keep){
  const sel=$("#productSel");const cur=keep||sel.value;
  sel.innerHTML=GROUPS.map(([g,label])=>
-  `<optgroup label="${label}">`+DATA[g].map(p=>`<option value="${g}:${p.id}">${esc(p.name)} (${(p.pictures||[]).length}/5)</option>`).join("")+"</optgroup>").join("");
+  `<optgroup label="${label}">`+DATA[g].map(p=>`<option value="${g}:${p.id}">${esc(p.name)}${p.hidden?" (hidden)":""}</option>`).join("")+"</optgroup>").join("");
  if(cur)sel.value=cur;
 }
 function current(){
  const [g,id]=$("#productSel").value.split(":");
  return DATA[g].find(p=>p.id===id);
 }
-function render(){
+function renderProduct(){
  const p=current();if(!p)return;
  p.pictures=(p.pictures||[]).slice(0,MAX);
- $("#picList").innerHTML=p.pictures.map((pic,i)=>`
+ $("#fName").value=p.name||"";
+ $("#fDesc").value=p.desc||"";
+ $("#fShow").checked=!p.hidden;
+ const hasVariants=Array.isArray(p.variants);
+ $("#variantBox").classList.toggle("hiddenSection",!hasVariants);
+ $("#seasonalPriceBox").classList.toggle("hiddenSection",hasVariants);
+ if(hasVariants)renderVariants(p);else $("#fPriceText").value=p.price||"";
+ renderPics(p);
+ $("#productError").textContent="";
+}
+function renderVariants(p){
+ $("#variantList").innerHTML=p.variants.map((v,i)=>`
+ <div class="variant">
+  <div><label for="vlabel-${i}">Size / pack</label>
+  <input type="text" id="vlabel-${i}" value="${esc(v[0])}" oninput="setVariant(${i},0,this.value)" autocomplete="off"></div>
+  <div><label for="vprice-${i}">Price $ CAD</label>
+  <input type="number" id="vprice-${i}" value="${esc(v[1])}" min="0" step="0.01" inputmode="decimal" oninput="setVariant(${i},1,this.value)"></div>
+  <button type="button" class="smallbtn rm" onclick="removeVariant(${i})" ${p.variants.length<=1?"disabled title='Keep at least one size'":""}>Remove size</button>
+ </div>`).join("");
+}
+window.setVariant=(i,idx,val)=>{
+ const p=current();
+ p.variants[i][idx]=idx===1?(val===""?"":Number(val)):val;
+ $("#productError").textContent="";
+};
+window.removeVariant=i=>{
+ const p=current();
+ if(p.variants.length<=1){toast("Keep at least one size / price");return}
+ p.variants.splice(i,1);renderVariants(p);toast("Size removed");
+};
+$("#addVariantBtn").onclick=()=>{
+ const p=current();p.variants.push(["",0]);renderVariants(p);
+ const el=$("#vlabel-"+(p.variants.length-1));if(el)el.focus();
+ toast("New size added — type the size and price");
+};
+$("#fName").oninput=e=>{const p=current();p.name=e.target.value;buildSelect($("#productSel").value);$("#countLine").textContent=`${p.name}: ${p.pictures.length} of 5 pictures.`};
+$("#fDesc").oninput=e=>{current().desc=e.target.value};
+$("#fShow").onchange=e=>{const p=current();if(e.target.checked)delete p.hidden;else p.hidden=true;buildSelect($("#productSel").value);toast(e.target.checked?"Will show on site after publishing":"Will be hidden after publishing")};
+$("#fPriceText").oninput=e=>{current().price=e.target.value};
+$("#productSel").onchange=renderProduct;
+$("#resetBtn").onclick=()=>{DATA=JSON.parse(JSON.stringify(ORIGINAL));buildSelect();renderProduct();toast("Product changes undone")};
+
+function picsHtml(pics,owner,moveFn,removeFn){
+ return pics.map((pic,i)=>`
   <div class="pic">
-   <img src="${picSrc(pic)}" alt="${esc(p.name)} picture ${i+1}">
+   <img src="${picSrc(pic)}" alt="${esc(owner)} picture ${i+1}">
    <div class="tag">${i===0?"★ Main picture":"Picture "+(i+1)}</div>
    <div class="btns">
-    <button type="button" onclick="movePic(${i},-1)" ${i===0?"disabled":""} aria-label="Move earlier">←</button>
-    <button type="button" onclick="movePic(${i},1)" ${i===p.pictures.length-1?"disabled":""} aria-label="Move later">→</button>
-    <button type="button" onclick="removePic(${i})" aria-label="Remove picture">✕</button>
+    <button type="button" onclick="${moveFn}(${i},-1)" ${i===0?"disabled":""}>← Move earlier</button>
+    <button type="button" onclick="${moveFn}(${i},1)" ${i===pics.length-1?"disabled":""}>Move later →</button>
+    <button type="button" onclick="${removeFn}(${i})">✕ Remove picture</button>
    </div>
   </div>`).join("")||`<p class="sub">No pictures yet — add one below.</p>`;
+}
+function renderPics(p){
+ $("#picList").innerHTML=picsHtml(p.pictures,p.name,"movePic","removePic");
  $("#countLine").textContent=`${p.name}: ${p.pictures.length} of 5 pictures.`;
  document.querySelector('label[for="fileInput"]').style.opacity=p.pictures.length>=MAX?.5:1;
- buildSelect($("#productSel").value);
 }
 window.movePic=(i,d)=>{
  const p=current(),j=i+d;
  if(j<0||j>=p.pictures.length)return;
  [p.pictures[i],p.pictures[j]]=[p.pictures[j],p.pictures[i]];
- render();toast(j===0?"Now the main picture ★":"Picture moved");
+ renderPics(p);toast(j===0?"Now the main picture ★":"Picture moved");
 };
-window.removePic=i=>{
- const p=current();p.pictures.splice(i,1);render();toast("Picture removed");
-};
-$("#productSel").onchange=render;
-$("#resetBtn").onclick=()=>{DATA=JSON.parse(JSON.stringify(ORIGINAL));buildSelect();render();toast("Changes undone")};
+window.removePic=i=>{const p=current();p.pictures.splice(i,1);renderPics(p);toast("Picture removed")};
 
 function resizeToDataUri(file){
  return new Promise((resolve,reject)=>{
@@ -133,38 +288,135 @@ function resizeToDataUri(file){
   im.onerror=reject;im.src=url;
  });
 }
-$("#fileInput").onchange=async e=>{
- const p=current(),files=[...e.target.files];
- e.target.value="";
- if(p.pictures.length>=MAX){toast("Already 5 pictures — remove one first");return}
+async function addPictures(list,files){
  for(const f of files){
-  if(p.pictures.length>=MAX){toast("Max 5 pictures reached");break}
-  try{p.pictures.push(await resizeToDataUri(f))}catch(_){toast("That picture could not be read")}
+  if(list.length>=MAX){toast("Max 5 pictures reached");break}
+  try{list.push(await resizeToDataUri(f))}catch(_){toast("That picture could not be read")}
  }
- render();toast("Picture added — download products.js to publish");
+}
+$("#fileInput").onchange=async e=>{
+ const p=current(),files=[...e.target.files];e.target.value="";
+ if(p.pictures.length>=MAX){toast("Already 5 pictures — remove one first");return}
+ await addPictures(p.pictures,files);
+ renderPics(p);toast("Picture added — download products.js to publish");
 };
 
 function exportText(){
  return "// Aileen's Kakanin product data.\n"+
- "// pictures: up to 5 pictures per product, main picture first.\n"+
- "// Each entry is a key in images.js (window.IMG), a relative file path,\n"+
- "// or a data URI (pictures added with admin.html are stored as data URIs).\n"+
- "// Edit pictures with admin.html, then publish the exported products.js.\n"+
+ "// Edit name/details/prices/sizes/pictures (max 5, main first) and hide/show\n"+
+ "// with admin.html, then publish the exported products.js.\n"+
+ "// pictures entries are keys in images.js (window.IMG), relative file paths,\n"+
+ "// or data URIs (pictures added with admin.html are stored as data URIs).\n"+
+ "// variants are [size label, price CAD]; seasonal items use a price text.\n"+
+ "// hidden:true hides a product from the site.\n"+
  "window.PRODUCTS = "+JSON.stringify(DATA,null,1)+";\n";
 }
-$("#exportBtn").onclick=()=>{
+function download(filename,text,type){
  const a=document.createElement("a");
- a.href=URL.createObjectURL(new Blob([exportText()],{type:"text/javascript"}));
- a.download="products.js";a.click();
+ a.href=URL.createObjectURL(new Blob([text],{type}));
+ a.download=filename;a.click();
  setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+}
+function checkProducts(){
+ const err=validateProducts(DATA);
+ $("#productError").textContent=err;
+ if(err){toast("Please fix: "+err);$("#productError").scrollIntoView({behavior:"smooth",block:"center"})}
+ return !err;
+}
+$("#exportBtn").onclick=()=>{
+ if(!checkProducts())return;
+ download("products.js",exportText(),"text/javascript");
  toast("Downloaded — send products.js to Pablo to publish");
 };
 $("#copyBtn").onclick=async()=>{
+ if(!checkProducts())return;
  try{await navigator.clipboard.writeText(exportText());toast("Copied — paste it to Pablo/Muse")}
  catch(_){toast("Copy blocked — use Download instead")}
 };
 
-buildSelect();render();
+/* ---------- Ready Today ---------- */
+function normalizeReady(items){
+ return (items||[]).map(i=>({
+  name:i.name||"",details:i.details||"",price:i.price??0,
+  quantity:i.quantity??0,pickupNote:i.pickupNote||"",
+  images:((i.images||(i.image?[i.image]:[])).slice(0,MAX))
+ }));
+}
+function renderReady(){
+ $("#readyList").innerHTML=READY.length?READY.map((i,idx)=>`
+ <div class="card">
+  <h2 style="margin-top:0">${esc(i.name||"New Ready Today item")}</h2>
+  <label for="rname-${idx}">Item name</label>
+  <input type="text" id="rname-${idx}" value="${esc(i.name)}" oninput="setReady(${idx},'name',this.value)" autocomplete="off">
+  <label for="rdetails-${idx}">Details (example: 6 pcs, banana-leaf wrapped)</label>
+  <textarea id="rdetails-${idx}" oninput="setReady(${idx},'details',this.value)">${esc(i.details)}</textarea>
+  <label for="rprice-${idx}">Price $ CAD</label>
+  <input type="number" id="rprice-${idx}" value="${esc(i.price)}" min="0" step="0.01" inputmode="decimal" oninput="setReady(${idx},'price',this.value)">
+  <label for="rqty-${idx}">Quantity left (0 = sold out / hidden)</label>
+  <input type="number" id="rqty-${idx}" value="${esc(i.quantity)}" min="0" step="1" inputmode="numeric" oninput="setReady(${idx},'quantity',this.value)">
+  <label for="rnote-${idx}">Pickup note (example: Ready now, pickup today in Beverly)</label>
+  <input type="text" id="rnote-${idx}" value="${esc(i.pickupNote)}" oninput="setReady(${idx},'pickupNote',this.value)" autocomplete="off">
+  <label>Pictures (up to 5, square, first is ★ Main)</label>
+  <div class="pics">${picsHtml(i.images,i.name||"Ready Today item",`moveReadyPic.bind(null,${idx})`,`removeReadyPic.bind(null,${idx})`)}</div>
+  <div class="row">
+   <label class="btn ghost" for="rfile-${idx}" style="margin:0">＋ Add picture from phone</label>
+   <input id="rfile-${idx}" type="file" accept="image/*" multiple hidden onchange="addReadyPics(${idx},this)">
+   <button type="button" class="btn danger" onclick="removeReady(${idx})">Remove this item</button>
+  </div>
+ </div>`).join("")
+ :`<div class="card"><strong>No Ready Today items.</strong><p class="sub">Tap “Add Ready Today item” when Aileen has something ready for same-day pickup.</p></div>`;
+}
+window.setReady=(idx,field,val)=>{
+ READY[idx][field]=(field==="price"||field==="quantity")?(val===""?"":Number(val)):val;
+ $("#readyError").textContent="";
+};
+window.removeReady=idx=>{READY.splice(idx,1);renderReady();toast("Ready Today item removed")};
+$("#addReadyBtn").onclick=()=>{
+ READY.push({name:"",details:"",price:0,quantity:1,pickupNote:"Ready now, pickup today in Beverly",images:[]});
+ renderReady();
+ const el=$("#rname-"+(READY.length-1));if(el){el.focus();el.scrollIntoView({behavior:"smooth",block:"center"})}
+};
+window.moveReadyPic=(idx,i,d)=>{
+ const pics=READY[idx].images,j=i+d;
+ if(j<0||j>=pics.length)return;
+ [pics[i],pics[j]]=[pics[j],pics[i]];renderReady();toast(j===0?"Now the main picture ★":"Picture moved");
+};
+window.removeReadyPic=(idx,i)=>{READY[idx].images.splice(i,1);renderReady();toast("Picture removed")};
+window.addReadyPics=async(idx,input)=>{
+ const files=[...input.files];input.value="";
+ if(READY[idx].images.length>=MAX){toast("Already 5 pictures — remove one first");return}
+ await addPictures(READY[idx].images,files);
+ renderReady();toast("Picture added — download ready-today.json to publish");
+};
+function readyExportText(){
+ const clean=READY.map(i=>({name:String(i.name).trim(),details:i.details||"",price:Number(i.price),
+  quantity:Number(i.quantity),pickupNote:i.pickupNote||"",images:(i.images||[]).slice(0,MAX)}));
+ return JSON.stringify(clean,null,2)+"\n";
+}
+function checkReady(){
+ const err=validateReady(READY);
+ $("#readyError").textContent=err;
+ if(err){toast("Please fix: "+err);$("#readyError").scrollIntoView({behavior:"smooth",block:"center"})}
+ return !err;
+}
+$("#exportReadyBtn").onclick=()=>{
+ if(!checkReady())return;
+ download("ready-today.json",readyExportText(),"application/json");
+ toast("Downloaded — send ready-today.json to Pablo to publish");
+};
+$("#copyReadyBtn").onclick=async()=>{
+ if(!checkReady())return;
+ try{await navigator.clipboard.writeText(readyExportText());toast("Copied — paste it to Pablo/Muse")}
+ catch(_){toast("Copy blocked — use Download instead")}
+};
+$("#resetReadyBtn").onclick=()=>{READY=JSON.parse(JSON.stringify(READY_ORIGINAL));renderReady();toast("Ready Today changes undone")};
+
+buildSelect();renderProduct();
+fetch("ready-today.json",{cache:"no-store"}).then(r=>r.json()).then(items=>{
+ READY=normalizeReady(items);
+ READY_ORIGINAL=JSON.parse(JSON.stringify(READY));
+ renderReady();
+}).catch(()=>{READY=[];READY_ORIGINAL=[];renderReady()});
 </script>
 </body>
 </html>
