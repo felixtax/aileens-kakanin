@@ -72,6 +72,8 @@ select,input,textarea{width:100%;padding:11px 12px;border-radius:10px;border:1px
 .btn:active{transform:scale(.97)}
 .btn.wa:hover{background:#3be07a}.btn.sms{background:#3a7bd5;color:#fff}.btn.sms:hover{background:#4a8be5}.askrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.askrow .btn{flex:1;min-width:150px}.btn.ghost:hover{background:var(--panel2)}.btn.wa{background:#25d366;color:#062b16}.btn.ghost{background:transparent;color:var(--gold);border:1px solid var(--gold2)}
 .btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.ask{padding:7px 10px;font-size:.82rem;font-weight:700;min-height:40px;border-radius:999px;gap:4px;line-height:1.2;white-space:nowrap}
+.askrow .btn.ask{flex:1 1 auto;min-width:0}
 .price{color:var(--gold);font-weight:800}
 .empty{background:var(--panel);border:1px dashed var(--gold2);border-radius:16px;padding:20px;text-align:center;color:var(--muted)}
 .left{color:var(--ok);font-weight:700;font-size:.9rem}
@@ -187,10 +189,10 @@ section{scroll-margin-top:112px}
 <h2>Questions?</h2>
 <p class="sub"><a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=11809+41+Street+NW+Edmonton+AB+T5W+2L9" target="_blank" rel="noopener" aria-label="Open pickup address in Google Maps">📍 Pickup only — 11809 41 Street NW, Edmonton, AB T5W 2L9</a> (Beverly, near Yang Ming). Tap for directions in Google Maps.</p>
 <p class="sub">Message or call Aileen at <a href="tel:+15875011927">587-501-1927</a>, or find her on <a href="https://www.facebook.com/profile.php?id=61578343631866" target="_blank" rel="noopener">Facebook</a>.</p>
-<div class="row" style="max-width:520px">
-<a class="btn wa" href="https://wa.me/15875011927?text=Hi%20Aileen!%20I%20have%20a%20question%20about%20ordering%20kakanin." target="_blank" rel="noopener">💬 Ask on WhatsApp</a>
-<a class="btn sms" href="sms:+15875011927?&body=Hi%20Aileen!%20I%20have%20a%20question%20about%20ordering%20kakanin.">✉️ Ask by SMS</a>
-<a class="btn ghost" href="tel:+15875011927">Call 587-501-1927</a>
+<div class="askrow" style="max-width:520px">
+<a class="btn wa ask" href="https://wa.me/15875011927?text=Hi%20Aileen!%20I%20have%20a%20question%20about%20ordering%20kakanin." target="_blank" rel="noopener">💬 Ask on WhatsApp</a>
+<a class="btn sms ask" href="sms:+15875011927?&body=Hi%20Aileen!%20I%20have%20a%20question%20about%20ordering%20kakanin.">✉️ Ask by SMS</a>
+<a class="btn ghost ask" href="tel:+15875011927">Call 587-501-1927</a>
 </div>
 </section>
 </main>
@@ -252,7 +254,7 @@ let cart=[]; // {key,name,variant,price,qty,ready}
 function esc(t){return String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function askLinks(name){
  const q=name?`Hi Aileen! I have a question about ${name}. Is it available, and how do I order?`:"Hi Aileen! I have a question about ordering kakanin.";
- return `<div class="askrow"><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent(q)}">💬 Ask on WhatsApp</a><a class="btn sms" href="sms:+${WA}?&body=${encodeURIComponent(q)}">✉️ Ask by SMS</a></div>`;
+ return `<div class="askrow"><a class="btn wa ask" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent(q)}">💬 Ask on WhatsApp</a><a class="btn sms ask" href="sms:+${WA}?&body=${encodeURIComponent(q)}">✉️ Ask by SMS</a></div>`;
 }
 function img(p,alt){
  const pics=picsOf(p);
@@ -359,7 +361,7 @@ $("#menuList").innerHTML=MENU.map(productCard).join("");
 $("#comboList").innerHTML=COMBOS.map(productCard).join("");
 $("#seasonalList").innerHTML=SEASONAL.map(s=>`<article class="card">${img(s,s.name)}
  <div class="body"><h3 onclick="openProduct('${s.id}')">${esc(s.name)}</h3><p class="desc">${esc(s.desc||"")}</p><div class="price">${esc(s.price||"")}</div>
- <div class="askrow" style="margin-top:0"><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent("Hi Aileen! Is "+s.name+" available? I'd like to order.")}">💬 Ask on WhatsApp</a><a class="btn sms" href="sms:+${WA}?&body=${encodeURIComponent("Hi Aileen! Is "+s.name+" available? I'd like to order.")}">✉️ Ask by SMS</a></div></div></article>`).join("");
+ <div class="askrow" style="margin-top:0"><a class="btn wa ask" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent("Hi Aileen! Is "+s.name+" available? I'd like to order.")}">💬 Ask on WhatsApp</a><a class="btn sms ask" href="sms:+${WA}?&body=${encodeURIComponent("Hi Aileen! Is "+s.name+" available? I'd like to order.")}">✉️ Ask by SMS</a></div></div></article>`).join("");
 // --- Product detail sheet + lightbox ---
 let detailQty=1,detailProduct=null,detailReady=null;
 function galleryHtml(pics,name){
